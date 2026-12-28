@@ -118,7 +118,7 @@ def _commit_edit(
         _check_tree(root, limits)
         from opendoc_model.block_groups import _validate_block_groups
 
-        _validate_block_groups(root, limits)
+        _validate_block_groups(root, limits, check_fields=True)
         from opendoc_model.table_borders import _validate_borders
 
         _validate_borders(root, limits)

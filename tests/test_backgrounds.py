@@ -188,6 +188,17 @@ def test_opaque_collision_atomic_quotas_and_cycle():
     assert section.properties is previous
 
 
+@pytest.mark.parametrize("key", ["extra", "id", "width", "height", "reading_order"])
+def test_page_background_edits_reject_schema_collisions(key):
+    page = with_page_background(DocumentPage("p", 600, 800), background())
+    page.extra[key] = {"future": [1]}
+    before = deepcopy(page)
+    for paint in (None, BackgroundPaint("none")):
+        with pytest.raises(ValueError, match="shadow"):
+            with_page_background(page, paint)
+        assert page == before
+
+
 def test_composition_separate_walk_and_no_resource_guessing():
     document = fixture()
     entries = list(iter_backgrounds(document))

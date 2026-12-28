@@ -59,6 +59,8 @@ class ImageSourceRect(IntegrationRecord):
         _guard_model(self, budget)
         raw: dict[str, Any] = _convert(self, ImageSourceRect, "image_source_rect", encode=True)
         _json_tree(raw, "image_source_rect", budget)
+        # Float conversion can collapse otherwise distinct integer coordinates.
+        _convert(raw, ImageSourceRect, "image_source_rect", encode=False)
         return raw
 
     @classmethod
@@ -66,7 +68,9 @@ class ImageSourceRect(IntegrationRecord):
         """Decode the complete declaration without native units or guessed defaults."""
         budget = _resolve_limits(limits)
         _json_tree(value, "image_source_rect", budget)
-        return cast(ImageSourceRect, _convert(value, cls, "image_source_rect", encode=False))
+        result = cast(ImageSourceRect, _convert(value, cls, "image_source_rect", encode=False))
+        _guard_model(result, budget)
+        return result
 
 
 def _declared(image: Image, budget: DocumentLimits, path: str) -> ImageSourceRect | None:

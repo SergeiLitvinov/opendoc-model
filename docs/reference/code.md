@@ -80,8 +80,8 @@ Inert background/gradient declarations, without native parsing or rendering.
 - `set_section_background` — [src/opendoc_model/backgrounds.py](../../src/opendoc_model/backgrounds.py#L214)
 - `get_page_background` — [src/opendoc_model/backgrounds.py](../../src/opendoc_model/backgrounds.py#L225)
 - `with_page_background` — [src/opendoc_model/backgrounds.py](../../src/opendoc_model/backgrounds.py#L232)
-- `BackgroundLocation` — [src/opendoc_model/backgrounds.py](../../src/opendoc_model/backgrounds.py#L245)
-- `iter_backgrounds` — [src/opendoc_model/backgrounds.py](../../src/opendoc_model/backgrounds.py#L254)
+- `BackgroundLocation` — [src/opendoc_model/backgrounds.py](../../src/opendoc_model/backgrounds.py#L246)
+- `iter_backgrounds` — [src/opendoc_model/backgrounds.py](../../src/opendoc_model/backgrounds.py#L255)
 
 Импорты: [opendoc_model._integration_codec](#opendoc_model-_integration_codec), [opendoc_model._json_validation](#opendoc_model-_json_validation), [opendoc_model.color](#opendoc_model-color), [opendoc_model.diagnostics](#opendoc_model-diagnostics), [opendoc_model.document_model](#opendoc_model-document_model), [opendoc_model.integration](#opendoc_model-integration), [opendoc_model.integration_types](#opendoc_model-integration_types), [opendoc_model.limits](#opendoc_model-limits), [opendoc_model.properties](#opendoc_model-properties), [opendoc_model.traversal](#opendoc_model-traversal), [opendoc_model.units](#opendoc_model-units).
 
@@ -95,7 +95,7 @@ Inert background/gradient declarations, without native parsing or rendering.
 Structural flow scopes and explicit references to existing list paragraphs.
 
 
-Импорты: [opendoc_model.diagnostics](#opendoc_model-diagnostics), [opendoc_model.document_model](#opendoc_model-document_model), [opendoc_model.limits](#opendoc_model-limits), [opendoc_model.lists](#opendoc_model-lists), [opendoc_model.references](#opendoc_model-references), [opendoc_model.traversal](#opendoc_model-traversal).
+Импорты: [opendoc_model._validation](#opendoc_model-_validation), [opendoc_model.diagnostics](#opendoc_model-diagnostics), [opendoc_model.document_model](#opendoc_model-document_model), [opendoc_model.limits](#opendoc_model-limits), [opendoc_model.lists](#opendoc_model-lists), [opendoc_model.references](#opendoc_model-references), [opendoc_model.traversal](#opendoc_model-traversal).
 
 Прямые импорты в тестах: не найдены.
 
@@ -334,8 +334,8 @@ Mixed paint scopes in the existing VectorScene; no native interpreter or rendere
 Normalized image source viewports; no pixel processing or native units.
 
 - `ImageSourceRect` — [src/opendoc_model/image_geometry.py](../../src/opendoc_model/image_geometry.py#L38)
-- `get_image_source_rect` — [src/opendoc_model/image_geometry.py](../../src/opendoc_model/image_geometry.py#L111)
-- `set_image_source_rect` — [src/opendoc_model/image_geometry.py](../../src/opendoc_model/image_geometry.py#L124)
+- `get_image_source_rect` — [src/opendoc_model/image_geometry.py](../../src/opendoc_model/image_geometry.py#L115)
+- `set_image_source_rect` — [src/opendoc_model/image_geometry.py](../../src/opendoc_model/image_geometry.py#L128)
 
 Импорты: [opendoc_model._integration_codec](#opendoc_model-_integration_codec), [opendoc_model._json_validation](#opendoc_model-_json_validation), [opendoc_model.diagnostics](#opendoc_model-diagnostics), [opendoc_model.document_model](#opendoc_model-document_model), [opendoc_model.integration_types](#opendoc_model-integration_types), [opendoc_model.limits](#opendoc_model-limits), [opendoc_model.properties](#opendoc_model-properties).
 
@@ -566,15 +566,15 @@ Standalone copying, structural edits, text extraction and transformations.
 
 Inert, format-neutral outline entries with explicit hierarchy and destinations.
 
-- `OutlineTarget` — [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L43)
-- `OutlineLabel` — [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L81)
-- `OutlineInlineLocation` — [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L89)
-- `OutlineEntry` — [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L99)
-- `Outline` — [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L121)
-- `get_outline` — [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L221)
-- `set_outline` — [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L230)
-- `remap_outline` — [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L285)
-- `iter_outline_inlines` — [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L334)
+- `OutlineTarget` — [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L44)
+- `OutlineLabel` — [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L82)
+- `OutlineInlineLocation` — [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L90)
+- `OutlineEntry` — [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L100)
+- `Outline` — [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L122)
+- `get_outline` — [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L229)
+- `set_outline` — [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L238)
+- `remap_outline` — [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L293)
+- `iter_outline_inlines` — [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L342)
 
 Импорты: [opendoc_model._integration_codec](#opendoc_model-_integration_codec), [opendoc_model._json_validation](#opendoc_model-_json_validation), [opendoc_model._validation](#opendoc_model-_validation), [opendoc_model.diagnostics](#opendoc_model-diagnostics), [opendoc_model.document_model](#opendoc_model-document_model), [opendoc_model.fonts](#opendoc_model-fonts), [opendoc_model.footnotes](#opendoc_model-footnotes), [opendoc_model.integration](#opendoc_model-integration), [opendoc_model.integration_types](#opendoc_model-integration_types), [opendoc_model.limits](#opendoc_model-limits), [opendoc_model.references](#opendoc_model-references), [opendoc_model.traversal](#opendoc_model-traversal), [opendoc_model.units](#opendoc_model-units).
 
@@ -589,10 +589,10 @@ Explicit source certainty for section page settings, without choosing defaults.
 
 - `PageSettingValue` — [src/opendoc_model/page_defaults.py](../../src/opendoc_model/page_defaults.py#L39)
 - `PageSettingsState` — [src/opendoc_model/page_defaults.py](../../src/opendoc_model/page_defaults.py#L72)
-- `get_page_settings_state` — [src/opendoc_model/page_defaults.py](../../src/opendoc_model/page_defaults.py#L182)
-- `set_page_settings_state` — [src/opendoc_model/page_defaults.py](../../src/opendoc_model/page_defaults.py#L196)
-- `accept_page_settings` — [src/opendoc_model/page_defaults.py](../../src/opendoc_model/page_defaults.py#L295)
-- `invalidate_page_settings` — [src/opendoc_model/page_defaults.py](../../src/opendoc_model/page_defaults.py#L302)
+- `get_page_settings_state` — [src/opendoc_model/page_defaults.py](../../src/opendoc_model/page_defaults.py#L186)
+- `set_page_settings_state` — [src/opendoc_model/page_defaults.py](../../src/opendoc_model/page_defaults.py#L200)
+- `accept_page_settings` — [src/opendoc_model/page_defaults.py](../../src/opendoc_model/page_defaults.py#L299)
+- `invalidate_page_settings` — [src/opendoc_model/page_defaults.py](../../src/opendoc_model/page_defaults.py#L306)
 
 Импорты: [opendoc_model._integration_codec](#opendoc_model-_integration_codec), [opendoc_model._json_validation](#opendoc_model-_json_validation), [opendoc_model._validation](#opendoc_model-_validation), [opendoc_model.diagnostics](#opendoc_model-diagnostics), [opendoc_model.document_model](#opendoc_model-document_model), [opendoc_model.integration_types](#opendoc_model-integration_types), [opendoc_model.limits](#opendoc_model-limits), [opendoc_model.properties](#opendoc_model-properties).
 

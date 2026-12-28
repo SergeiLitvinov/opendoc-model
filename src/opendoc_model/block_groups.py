@@ -8,13 +8,21 @@ from opendoc_model.references import _identifier, get_anchor
 from opendoc_model.traversal import _ELEMENT_TYPES, ModelNode, NodeLocation, _walk_locations
 
 
-def _validate_block_groups(root: ModelNode, limits: DocumentLimits) -> None:
+def _validate_block_groups(root: ModelNode, limits: DocumentLimits, *, check_fields: bool = False) -> None:
+    from opendoc_model._validation import _Validator
+
+    validator = _Validator(limits) if check_fields else None
     # Callers already check the input tree/wire budget. Recharging constructor
     # defaults here would break tight budgets for legacy, group-free JSON.
-    locations = list(_walk_locations(root, limits))
     anchors: dict[str, list[NodeLocation[ModelNode]]] = {}
     groups = []
-    for location in locations:
+    for location in _walk_locations(root, limits):
+        if validator is not None and isinstance(location.node, BlockGroup):
+            path = location.path or "group"
+            properties = validator.properties(location.node.properties, f"{path}.properties")
+            validator.block_group(location.node, path, properties)
+            if validator.errors:
+                raise ValueError("; ".join(validator.errors))
         if isinstance(location.node, _ELEMENT_TYPES):
             anchor = get_anchor(location.node, limits=limits)
             if anchor is not None:

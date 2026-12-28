@@ -89,6 +89,11 @@ Stops/geometry доступны как typed дочерние значения �
 переносят section carrier и page registry по прежним правилам выбора metadata;
 новые ресурсы и карты ID не изобретаются.
 
+При замене или удалении фона `with_page_background` проверяет, что
+`DocumentPage.extra` не содержит зарезервированных ключей `id`, `width`,
+`height`, `reading_order` и `extra`. При конфликте операция завершается
+ошибкой и сохраняет исходную страницу без изменений.
+
 DocumentLimits учитывают DTO, children и неизвестные JSON данные в codecs,
 setter/with_page, полном документе и обходе. Неверные роли, ranges/order, geometry,
 версии и циклы дают отказ; исчерпание квоты — ArtifactLimitError. Setter оставляет

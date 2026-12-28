@@ -100,6 +100,8 @@ class PageSettingsState(IntegrationRecord):
         self.__post_init__()
         raw: dict[str, Any] = _convert(self, PageSettingsState, "page_settings_state", encode=True)
         _json_tree(raw, "page_settings_state", budget)
+        # Float conversion can collapse otherwise distinct integer coordinates.
+        _convert(raw, PageSettingsState, "page_settings_state", encode=False)
         return raw
 
     @classmethod
@@ -107,7 +109,9 @@ class PageSettingsState(IntegrationRecord):
         """Missing declarations become unknown, never numeric factory defaults."""
         budget = _resolve_limits(limits)
         _json_tree(value, "page_settings_state", budget)
-        return cast(PageSettingsState, _convert(value, cls, "page_settings_state", encode=False))
+        result = cast(PageSettingsState, _convert(value, cls, "page_settings_state", encode=False))
+        _guard_model(result, budget)
+        return result
 
 
 def _page(value: Any, budget: DocumentLimits, path: str) -> None:

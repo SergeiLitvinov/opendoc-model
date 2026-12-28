@@ -7,7 +7,7 @@
 | Имя | Модуль | Объявление |
 |---|---|---|
 | `BACKGROUND_PROPERTY` | `opendoc_model.backgrounds` | [src/opendoc_model/backgrounds.py](../../src/opendoc_model/backgrounds.py) |
-| `BackgroundLocation` | `opendoc_model.backgrounds` | [src/opendoc_model/backgrounds.py](../../src/opendoc_model/backgrounds.py#L245) |
+| `BackgroundLocation` | `opendoc_model.backgrounds` | [src/opendoc_model/backgrounds.py](../../src/opendoc_model/backgrounds.py#L246) |
 | `BackgroundPaint` | `opendoc_model.backgrounds` | [src/opendoc_model/backgrounds.py](../../src/opendoc_model/backgrounds.py#L151) |
 | `GradientPaint` | `opendoc_model.backgrounds` | [src/opendoc_model/backgrounds.py](../../src/opendoc_model/backgrounds.py#L113) |
 | `GradientStop` | `opendoc_model.backgrounds` | [src/opendoc_model/backgrounds.py](../../src/opendoc_model/backgrounds.py#L66) |
@@ -15,7 +15,7 @@
 | `RadialGradient` | `opendoc_model.backgrounds` | [src/opendoc_model/backgrounds.py](../../src/opendoc_model/backgrounds.py#L96) |
 | `get_page_background` | `opendoc_model.backgrounds` | [src/opendoc_model/backgrounds.py](../../src/opendoc_model/backgrounds.py#L225) |
 | `get_section_background` | `opendoc_model.backgrounds` | [src/opendoc_model/backgrounds.py](../../src/opendoc_model/backgrounds.py#L207) |
-| `iter_backgrounds` | `opendoc_model.backgrounds` | [src/opendoc_model/backgrounds.py](../../src/opendoc_model/backgrounds.py#L254) |
+| `iter_backgrounds` | `opendoc_model.backgrounds` | [src/opendoc_model/backgrounds.py](../../src/opendoc_model/backgrounds.py#L255) |
 | `set_section_background` | `opendoc_model.backgrounds` | [src/opendoc_model/backgrounds.py](../../src/opendoc_model/backgrounds.py#L214) |
 | `with_page_background` | `opendoc_model.backgrounds` | [src/opendoc_model/backgrounds.py](../../src/opendoc_model/backgrounds.py#L232) |
 | `CheckPolicy` | `opendoc_model.checks` | [src/opendoc_model/checks.py](../../src/opendoc_model/checks.py) |
@@ -123,8 +123,8 @@
 | `set_vector_scene` | `opendoc_model.graphics` | [src/opendoc_model/graphics.py](../../src/opendoc_model/graphics.py#L168) |
 | `IMAGE_SOURCE_RECT_PROPERTY` | `opendoc_model.image_geometry` | [src/opendoc_model/image_geometry.py](../../src/opendoc_model/image_geometry.py) |
 | `ImageSourceRect` | `opendoc_model.image_geometry` | [src/opendoc_model/image_geometry.py](../../src/opendoc_model/image_geometry.py#L38) |
-| `get_image_source_rect` | `opendoc_model.image_geometry` | [src/opendoc_model/image_geometry.py](../../src/opendoc_model/image_geometry.py#L111) |
-| `set_image_source_rect` | `opendoc_model.image_geometry` | [src/opendoc_model/image_geometry.py](../../src/opendoc_model/image_geometry.py#L124) |
+| `get_image_source_rect` | `opendoc_model.image_geometry` | [src/opendoc_model/image_geometry.py](../../src/opendoc_model/image_geometry.py#L115) |
+| `set_image_source_rect` | `opendoc_model.image_geometry` | [src/opendoc_model/image_geometry.py](../../src/opendoc_model/image_geometry.py#L128) |
 | `DocumentComparison` | `opendoc_model.inspection` | [src/opendoc_model/inspection.py](../../src/opendoc_model/inspection.py#L96) |
 | `DocumentInspection` | `opendoc_model.inspection` | [src/opendoc_model/inspection.py](../../src/opendoc_model/inspection.py#L46) |
 | `compare_inspections` | `opendoc_model.inspection` | [src/opendoc_model/inspection.py](../../src/opendoc_model/inspection.py#L143) |
@@ -215,23 +215,23 @@
 | `replace_node` | `opendoc_model.operations` | [src/opendoc_model/operations.py](../../src/opendoc_model/operations.py#L171) |
 | `transform_elements` | `opendoc_model.operations` | [src/opendoc_model/operations.py](../../src/opendoc_model/operations.py#L267) |
 | `OUTLINE_PROPERTY` | `opendoc_model.outline` | [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py) |
-| `Outline` | `opendoc_model.outline` | [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L121) |
-| `OutlineEntry` | `opendoc_model.outline` | [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L99) |
-| `OutlineInlineLocation` | `opendoc_model.outline` | [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L89) |
-| `OutlineLabel` | `opendoc_model.outline` | [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L81) |
-| `OutlineTarget` | `opendoc_model.outline` | [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L43) |
-| `get_outline` | `opendoc_model.outline` | [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L221) |
-| `iter_outline_inlines` | `opendoc_model.outline` | [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L334) |
-| `remap_outline` | `opendoc_model.outline` | [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L285) |
-| `set_outline` | `opendoc_model.outline` | [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L230) |
+| `Outline` | `opendoc_model.outline` | [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L122) |
+| `OutlineEntry` | `opendoc_model.outline` | [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L100) |
+| `OutlineInlineLocation` | `opendoc_model.outline` | [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L90) |
+| `OutlineLabel` | `opendoc_model.outline` | [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L82) |
+| `OutlineTarget` | `opendoc_model.outline` | [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L44) |
+| `get_outline` | `opendoc_model.outline` | [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L229) |
+| `iter_outline_inlines` | `opendoc_model.outline` | [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L342) |
+| `remap_outline` | `opendoc_model.outline` | [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L293) |
+| `set_outline` | `opendoc_model.outline` | [src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L238) |
 | `PAGE_SETTINGS_STATE_PROPERTY` | `opendoc_model.page_defaults` | [src/opendoc_model/page_defaults.py](../../src/opendoc_model/page_defaults.py) |
 | `PageSettingName` | `opendoc_model.page_defaults` | [src/opendoc_model/page_defaults.py](../../src/opendoc_model/page_defaults.py) |
 | `PageSettingsState` | `opendoc_model.page_defaults` | [src/opendoc_model/page_defaults.py](../../src/opendoc_model/page_defaults.py#L72) |
 | `PageSettingValue` | `opendoc_model.page_defaults` | [src/opendoc_model/page_defaults.py](../../src/opendoc_model/page_defaults.py#L39) |
-| `accept_page_settings` | `opendoc_model.page_defaults` | [src/opendoc_model/page_defaults.py](../../src/opendoc_model/page_defaults.py#L295) |
-| `get_page_settings_state` | `opendoc_model.page_defaults` | [src/opendoc_model/page_defaults.py](../../src/opendoc_model/page_defaults.py#L182) |
-| `invalidate_page_settings` | `opendoc_model.page_defaults` | [src/opendoc_model/page_defaults.py](../../src/opendoc_model/page_defaults.py#L302) |
-| `set_page_settings_state` | `opendoc_model.page_defaults` | [src/opendoc_model/page_defaults.py](../../src/opendoc_model/page_defaults.py#L196) |
+| `accept_page_settings` | `opendoc_model.page_defaults` | [src/opendoc_model/page_defaults.py](../../src/opendoc_model/page_defaults.py#L299) |
+| `get_page_settings_state` | `opendoc_model.page_defaults` | [src/opendoc_model/page_defaults.py](../../src/opendoc_model/page_defaults.py#L186) |
+| `invalidate_page_settings` | `opendoc_model.page_defaults` | [src/opendoc_model/page_defaults.py](../../src/opendoc_model/page_defaults.py#L306) |
+| `set_page_settings_state` | `opendoc_model.page_defaults` | [src/opendoc_model/page_defaults.py](../../src/opendoc_model/page_defaults.py#L200) |
 | `PAGE_GEOMETRY_PROPERTY` | `opendoc_model.page_geometry` | [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py) |
 | `PageGeometry` | `opendoc_model.page_geometry` | [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L47) |
 | `get_page_geometry` | `opendoc_model.page_geometry` | [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L148) |
@@ -357,7 +357,7 @@
 
 ### BackgroundLocation
 
-[src/opendoc_model/backgrounds.py](../../src/opendoc_model/backgrounds.py#L245)
+[src/opendoc_model/backgrounds.py](../../src/opendoc_model/backgrounds.py#L246)
 
 One separately scoped declaration; values are independent getter snapshots.
 
@@ -413,7 +413,7 @@ Read an independent declaration; absence and opaque data imply no inferred role.
 
 ### iter_backgrounds
 
-[src/opendoc_model/backgrounds.py](../../src/opendoc_model/backgrounds.py#L254)
+[src/opendoc_model/backgrounds.py](../../src/opendoc_model/backgrounds.py#L255)
 
 ```python
 iter_backgrounds(document: DocumentModel, *, limits: DocumentLimits | None=None)
@@ -1071,7 +1071,7 @@ source area, never extrapolated pixels. The rectangle must have positive area.
 
 ### get_image_source_rect
 
-[src/opendoc_model/image_geometry.py](../../src/opendoc_model/image_geometry.py#L111)
+[src/opendoc_model/image_geometry.py](../../src/opendoc_model/image_geometry.py#L115)
 
 ```python
 get_image_source_rect(image: Image, *, limits: DocumentLimits | None=None)
@@ -1084,7 +1084,7 @@ even when numerically equivalent. Opaque property values are not interpreted.
 
 ### set_image_source_rect
 
-[src/opendoc_model/image_geometry.py](../../src/opendoc_model/image_geometry.py#L124)
+[src/opendoc_model/image_geometry.py](../../src/opendoc_model/image_geometry.py#L128)
 
 ```python
 set_image_source_rect(image: Image, rectangle: ImageSourceRect | None, *, limits: DocumentLimits | None=None)
@@ -1665,31 +1665,31 @@ propagate; no partial result is returned, and library edits never touch input.
 
 ### Outline
 
-[src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L121)
+[src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L122)
 
 Entries are stored independently of tuple order; roots have parent_id=None.
 
 ### OutlineEntry
 
-[src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L99)
+[src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L100)
 
 Stable outline-local ID, plain title and explicit nonnegative sibling order.
 
 ### OutlineInlineLocation
 
-[src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L89)
+[src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L90)
 
 Detached outline-local occurrence; edit through set_outline, not body node APIs.
 
 ### OutlineLabel
 
-[src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L81)
+[src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L82)
 
 Separate rich caption with a caller-declared plain title binding, never body text.
 
 ### OutlineTarget
 
-[src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L43)
+[src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L44)
 
 Anchor/page ID or inert external URI; page points are source coordinates in pt.
 
@@ -1698,7 +1698,7 @@ No URI, action, layout or destination is executed or resolved externally.
 
 ### get_outline
 
-[src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L221)
+[src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L229)
 
 ```python
 get_outline(document: DocumentModel, *, limits: DocumentLimits | None=None)
@@ -1708,7 +1708,7 @@ Read independent declarations and hierarchy; document validation checks targets.
 
 ### iter_outline_inlines
 
-[src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L334)
+[src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L342)
 
 ```python
 iter_outline_inlines(document: DocumentModel, *, limits: DocumentLimits | None=None)
@@ -1718,7 +1718,7 @@ Walk independent rich-label occurrences, separately from body walk_model.
 
 ### remap_outline
 
-[src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L285)
+[src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L293)
 
 ```python
 remap_outline(outline: Outline, *, entry_ids: dict[str, str] | None=None, anchor_ids: dict[str, str] | None=None, page_ids: dict[str, str] | None=None, resource_ids: dict[str, str] | None=None, style_ids: dict[str, str] | None=None, limits: DocumentLimits | None=None)
@@ -1731,7 +1731,7 @@ It neither combines outlines nor modifies external URI or private extra fields.
 
 ### set_outline
 
-[src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L230)
+[src/opendoc_model/outline.py](../../src/opendoc_model/outline.py#L238)
 
 ```python
 set_outline(document: DocumentModel, outline: Outline | None, *, limits: DocumentLimits | None=None)
@@ -1756,7 +1756,7 @@ placeholder. A stale estimate retains its historical value and basis.
 
 ### accept_page_settings
 
-[src/opendoc_model/page_defaults.py](../../src/opendoc_model/page_defaults.py#L295)
+[src/opendoc_model/page_defaults.py](../../src/opendoc_model/page_defaults.py#L299)
 
 ```python
 accept_page_settings(section: Section, fields: Iterable[PageSettingName] | None=None, *, limits: DocumentLimits | None=None)
@@ -1766,7 +1766,7 @@ Explicitly accept current operational numbers, even unchanged placeholders.
 
 ### get_page_settings_state
 
-[src/opendoc_model/page_defaults.py](../../src/opendoc_model/page_defaults.py#L182)
+[src/opendoc_model/page_defaults.py](../../src/opendoc_model/page_defaults.py#L186)
 
 ```python
 get_page_settings_state(section: Section, *, limits: DocumentLimits | None=None)
@@ -1779,7 +1779,7 @@ Same-number acceptance must use an explicit helper, never number comparison.
 
 ### invalidate_page_settings
 
-[src/opendoc_model/page_defaults.py](../../src/opendoc_model/page_defaults.py#L302)
+[src/opendoc_model/page_defaults.py](../../src/opendoc_model/page_defaults.py#L306)
 
 ```python
 invalidate_page_settings(section: Section, fields: Iterable[PageSettingName] | None=None, *, limits: DocumentLimits | None=None)
@@ -1789,7 +1789,7 @@ Persist stale fields without changing numbers, source certainty or basis.
 
 ### set_page_settings_state
 
-[src/opendoc_model/page_defaults.py](../../src/opendoc_model/page_defaults.py#L196)
+[src/opendoc_model/page_defaults.py](../../src/opendoc_model/page_defaults.py#L200)
 
 ```python
 set_page_settings_state(section: Section, state: PageSettingsState | None, *, limits: DocumentLimits | None=None)

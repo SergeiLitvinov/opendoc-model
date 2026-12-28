@@ -45,6 +45,26 @@ def rectangle():
     return ImageSourceRect(-0.13333, 0.26667, 0.86667, 0.86667, extra={"future": {"values": [2]}})
 
 
+def test_float_projection_must_preserve_positive_area_before_encoding():
+    edge = 2**53
+    _, image = owner()
+    before = deepcopy(image)
+    collapsed = ImageSourceRect(edge, 0, edge + 1, 1)
+    with pytest.raises(ValueError, match="right > left"):
+        collapsed.to_dict()
+    with pytest.raises(ValueError, match="right > left"):
+        set_image_source_rect(image, collapsed)
+    assert image == before
+    valid = ImageSourceRect(edge, 0, edge + 2, 1)
+    assert ImageSourceRect.from_dict(valid.to_dict()) == valid
+
+
+def test_rectangle_decode_bounds_the_extra_container():
+    with pytest.raises(ArtifactLimitError) as error:
+        ImageSourceRect.from_dict(dict(left=0, top=0, right=1, bottom=1), limits=DocumentLimits(max_nodes=5))
+    assert error.value.quota == "nodes"
+
+
 def test_signed_outside_and_unknown_fields_survive_standalone_and_document_json_twice():
     document, image = owner()
     value = rectangle()

@@ -32,6 +32,31 @@ from opendoc_model import (
 )
 
 
+def test_float_projection_must_leave_room_between_margins_before_encoding():
+    edge = 2**53
+    state = PageSettingsState(
+        width=PageSettingValue("source", Length(edge + 1)),
+        margin_left=PageSettingValue("source", Length(edge)),
+        margin_right=PageSettingValue("source", Length(0)),
+    )
+    section = Section()
+    before = deepcopy(section)
+    with pytest.raises(ValueError, match="margins consume"):
+        state.to_dict()
+    with pytest.raises(ValueError, match="margins consume"):
+        set_page_settings_state(section, state)
+    assert section == before
+    valid = replace(state, width=PageSettingValue("source", Length(edge + 2)))
+    assert PageSettingsState.from_dict(valid.to_dict()) == valid
+
+
+def test_sparse_state_decode_bounds_generated_unknown_fields():
+    with pytest.raises(ArtifactLimitError) as error:
+        PageSettingsState.from_dict({}, limits=DocumentLimits(max_nodes=1))
+    assert error.value.quota == "nodes"
+    assert PageSettingsState.from_dict({}) == PageSettingsState()
+
+
 def source():
     return PageSettingsState(
         width=PageSettingValue("source", Length(612), extra={"field_future": [1]}),

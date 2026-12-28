@@ -6,6 +6,8 @@ from dataclasses import replace
 import pytest
 
 from opendoc_model import (
+    INTEGRATION_PROPERTY,
+    OUTLINE_PROPERTY,
     Anchor,
     ArtifactLimitError,
     DocumentLimits,
@@ -25,6 +27,7 @@ from opendoc_model import (
     Section,
     TextRun,
     TextStyle,
+    check_document,
     document_from_json,
     document_to_dict,
     document_to_json,
@@ -153,6 +156,36 @@ def test_references_and_unknown_core_state_fail(kind):
     with pytest.raises(ValueError):
         set_outline(document, Outline((entry,)))
     assert document.metadata == previous
+
+
+@pytest.mark.parametrize("name", ["base_style_id", "numbering_source_style_id"])
+@pytest.mark.parametrize("invalid", [[], {}, False, ""])
+def test_bad_label_style_ids_fail_before_lookup_or_remap(name, invalid):
+    document = fixture()
+    before = deepcopy(document)
+    outline = get_outline(document)
+    outline.entries[0].label.content[0].style.properties[name] = invalid
+    with pytest.raises(ValueError, match=name):
+        remap_outline(outline, style_ids={"named": "other"})
+    with pytest.raises(ValueError, match=name):
+        set_outline(document, outline)
+    assert document == before
+    entry = document.metadata[INTEGRATION_PROPERTY]["data"][OUTLINE_PROPERTY]["entries"][0]
+    entry["label"]["content"][0]["style"]["properties"][name] = invalid
+    issue = check_document(document).issues[0]
+    assert issue.code == "outline.invalid"
+    assert issue.location.endswith("label.content[0].style.properties." + name)
+
+
+def test_sparse_label_budget_counts_default_styles():
+    document = fixture()
+    entry = document.metadata[INTEGRATION_PROPERTY]["data"][OUTLINE_PROPERTY]["entries"][0]
+    entry["label"]["content"] = [{"text": "x"} for _ in range(20)]
+    assert len(get_outline(document).entries[0].label.content) == 20
+    with pytest.raises(ArtifactLimitError) as error:
+        get_outline(document, limits=DocumentLimits(max_nodes=200))
+    assert error.value.quota == "nodes"
+    assert "content" in error.value.path
 
 
 def test_merge_remap_and_extract_keep_label_dependencies():

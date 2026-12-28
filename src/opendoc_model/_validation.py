@@ -318,6 +318,25 @@ class _Validator:
                 self.capture(error, f"{path}.properties[{PAGE_SETTINGS_STATE_PROPERTY!r}]")
         self.provenance(value.provenance, f"{path}.provenance")
 
+    def block_group(self, value: BlockGroup, path: str, properties: dict[str, Any]) -> None:
+        if value.role not in ("generic", "quotation"):
+            self.error(f"{path}.role", "expected generic or quotation")
+        extensions = self.properties(value.extensions, f"{path}.extensions")
+        from opendoc_model.document_codec import _BLOCK_GROUP_FIELDS
+
+        if _BLOCK_GROUP_FIELDS.intersection(extensions):
+            self.error(f"{path}.extensions", "reserved block group fields")
+        if value.list_owner is not None and self.instance(value.list_owner, BlockGroupListOwner, f"{path}.list_owner"):
+            self.string(value.list_owner.paragraph_id, f"{path}.list_owner.paragraph_id", nonempty=True)
+            extra = self.properties(value.list_owner.extensions, f"{path}.list_owner.extensions")
+            if "paragraph_id" in extra:
+                self.error(f"{path}.list_owner.extensions", "reserved list owner field")
+        try:
+            if _list_payload(properties.get(LIST_PROPERTY), f"{path}.properties[{LIST_PROPERTY!r}]") is not None:
+                self.error(path, "a group refers to a primary Paragraph; it cannot own ListItem")
+        except ValueError as error:
+            self.capture(error, f"{path}.properties[{LIST_PROPERTY!r}]")
+
     def element(self, value: Any, path: str) -> None:
         properties = self.properties(value.properties, f"{path}.properties")
         if isinstance(value, Table):
@@ -374,23 +393,7 @@ class _Validator:
             return
         self.box(value.box, f"{path}.box")
         if isinstance(value, BlockGroup):
-            if value.role not in ("generic", "quotation"):
-                self.error(f"{path}.role", "expected generic or quotation")
-            extensions = self.properties(value.extensions, f"{path}.extensions")
-            from opendoc_model.document_codec import _BLOCK_GROUP_FIELDS
-
-            if _BLOCK_GROUP_FIELDS.intersection(extensions):
-                self.error(f"{path}.extensions", "reserved block group fields")
-            if value.list_owner is not None and self.instance(value.list_owner, BlockGroupListOwner, f"{path}.list_owner"):
-                self.string(value.list_owner.paragraph_id, f"{path}.list_owner.paragraph_id", nonempty=True)
-                extra = self.properties(value.list_owner.extensions, f"{path}.list_owner.extensions")
-                if "paragraph_id" in extra:
-                    self.error(f"{path}.list_owner.extensions", "reserved list owner field")
-            try:
-                if _list_payload(properties.get(LIST_PROPERTY), f"{path}.properties[{LIST_PROPERTY!r}]") is not None:
-                    self.error(path, "a group refers to a primary Paragraph; it cannot own ListItem")
-            except ValueError as error:
-                self.capture(error, f"{path}.properties[{LIST_PROPERTY!r}]")
+            self.block_group(value, path, properties)
         elif isinstance(value, Paragraph):
             list_path = f"{path}.properties[{LIST_PROPERTY!r}]"
             try:

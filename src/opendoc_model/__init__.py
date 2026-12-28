@@ -1,6 +1,6 @@
 """Document structures, serialization and comparison without application backends."""
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 from .backgrounds import (
     BACKGROUND_PROPERTY as BACKGROUND_PROPERTY,

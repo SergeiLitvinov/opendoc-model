@@ -238,6 +238,7 @@ def with_page_background(
     _guard_model(page, budget)
     result = replace(page, extra=_updated(page.extra, value, budget, "page.background"))
     _guard_model(result, budget)
+    _convert(result, DocumentPage, "page", encode=True)
     return result
 
 

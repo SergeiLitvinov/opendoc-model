@@ -17,6 +17,7 @@ from opendoc_model.limits import DocumentLimits, _guard_model, _quota, _resolve_
 from opendoc_model.units import Point2D
 
 OUTLINE_PROPERTY = "opendoc.outline"
+_LABEL_STYLE_KEYS = ("base_style_id", "numbering_source_style_id")
 
 
 def _error(path: str, message: str) -> Any:
@@ -145,6 +146,11 @@ def _hierarchy(outline: Outline, limits: DocumentLimits) -> None:
                     _error(location, "label identities use entry ID/index; body anchors are not declared here")
                 if isinstance(node, TextRun) and get_footnote_reference(node, limits=limits) is not None:
                     _error(location, "footnote references are not supported in outline labels")
+                if isinstance(node, TextRun):
+                    for name in _LABEL_STYLE_KEYS:
+                        identifier = node.style.properties.get(name)
+                        if identifier is not None:
+                            _identifier(identifier, f"{location}.style.properties.{name}")
         if entry.id in entries:
             _error(path, "duplicate entry ID")
         position = (entry.parent_id, entry.order)
@@ -190,6 +196,8 @@ def _read_outline(model: IntegrationModel, limits: DocumentLimits) -> Outline | 
         )
     except _DiagnosticError as error:
         raise _DiagnosticError(error.location, error.message, "outline.invalid") from error
+    if any(entry.label is not None for entry in result.entries):
+        _guard_model(result, limits)
     _hierarchy(result, limits)
     return result
 
@@ -362,7 +370,7 @@ def _label_links(outline: Outline, limits: DocumentLimits) -> Iterator[tuple[str
                 font = get_font_reference(node.style, limits=limits)
                 if font is not None:
                     yield "resource", font.resource_id, f"{path}.style.font_reference"
-                for name in ("base_style_id", "numbering_source_style_id"):
+                for name in _LABEL_STYLE_KEYS:
                     identifier = node.style.properties.get(name)
                     if identifier is not None:
                         yield "style", identifier, f"{path}.style.properties.{name}"
@@ -387,7 +395,7 @@ def _remap_label(
                 set_font_reference(
                     node.style, replace(font, resource_id=resources.get(font.resource_id, font.resource_id)), limits=limits
                 )
-            for name in ("base_style_id", "numbering_source_style_id"):
+            for name in _LABEL_STYLE_KEYS:
                 identifier = node.style.properties.get(name)
                 if identifier is not None:
                     node.style.properties[name] = styles.get(identifier, identifier)

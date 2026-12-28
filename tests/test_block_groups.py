@@ -29,10 +29,12 @@ from opendoc_model import (
     extract_document,
     extract_text,
     get_anchor,
+    insert_node,
     inspect_document_model,
     iter_list_numbers,
     merge_documents,
     remove_node,
+    replace_node,
     resolve_anchor,
     set_anchor,
     set_internal_link,
@@ -142,6 +144,16 @@ def test_bad_model_state(change, match):
     change(doc.sections[0].blocks[0])
     with pytest.raises(ValueError, match=match):
         document_to_json(doc)
+    target = DocumentModel([Section([Paragraph()])])
+    _, section, paragraph_location = walk_model(target)
+    original = target.sections[0].blocks[0]
+    nested = BlockGroup([doc.sections[0].blocks[0]])
+    with pytest.raises(ValueError, match=match):
+        insert_node(target, section, "blocks", 0, nested)
+    with pytest.raises(ValueError, match=match):
+        replace_node(target, paragraph_location, nested)
+    assert target.sections[0].blocks == [original]
+    assert target.sections[0].blocks[0] is original
 
 
 @pytest.mark.parametrize("field,value", [("children", [None]), ("role", "unknown"), ("list_owner", {"paragraph_id": 1})])
