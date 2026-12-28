@@ -7,6 +7,7 @@ from types import MappingProxyType
 
 import pytest
 
+import opendoc_model as od
 from opendoc_model import (
     SECTION_CONTENT_FIELDS,
     ArtifactLimitError,
@@ -38,6 +39,45 @@ from opendoc_model import (
 )
 
 KEY = "org.example.review"
+
+
+def test_builtin_roles_survive_strict_extension_checks_and_json():
+    run = TextRun("body")
+    od.set_font_reference(run.style, od.FontReference("font"))
+    od.set_line_spacing(run.style, od.LineSpacing("exact", 12))
+    paragraph = Paragraph([run])
+    od.set_tab_stops(paragraph, od.TabStops(inherit=False))
+    od.set_line_spacing(paragraph, od.LineSpacing("relative", 1.5))
+    image = od.Image("img")
+    od.set_image_source_rect(image, od.ImageSourceRect(-1, 0, 1, 1))
+    table = Table()
+    od.set_table_indent(table, od.TableIndent(-5))
+    group = od.BlockGroup([paragraph, image, table])
+    od.set_anchor(group, od.Anchor("group"))
+    section = Section([group])
+    od.set_section_background(section, od.BackgroundPaint("none"))
+    od.set_page_settings_state(section, od.PageSettingsState())
+    doc = DocumentModel(
+        [section],
+        resources={
+            "img": Resource("img", ResourceKind.RASTER_IMAGE, "image/png", b"img"),
+            "font": Resource("font", ResourceKind.FONT, "font/ttf", b"font"),
+        },
+    )
+    for _ in range(2):
+        result = check_extensions(doc, [])
+        assert result.success and not result.issues
+        assert result.metrics["extensions"] == {"checked": 0, "unknown": 0, "opaque": 0}
+        doc = document_from_json(document_to_json(doc))
+
+
+@pytest.mark.parametrize("key", [od.BACKGROUND_PROPERTY, od.PAGE_SETTINGS_STATE_PROPERTY, od.IMAGE_SOURCE_RECT_PROPERTY])
+def test_builtin_wrong_scope_is_not_preserved_as_unknown(key):
+    doc = DocumentModel(metadata={key: {"format": key, "version": 1, "data": {}}})
+    result = check_extensions(doc, [], unknown="preserve")
+    assert not result.success
+    assert result.issues[0].code == "extension.builtin-scope"
+    assert result.issues[0].location == f"metadata[{key!r}]"
 
 
 def _document():

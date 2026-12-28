@@ -9,7 +9,7 @@ from dataclasses import fields, is_dataclass, replace
 from typing import Any, NoReturn
 
 from opendoc_model._integration_codec import _decode_integration, _encode_integration
-from opendoc_model._json_validation import _json_tree
+from opendoc_model._json_validation import _copy_json, _json_tree
 from opendoc_model.diagnostics import CheckResult, DiagnosticIssue, IssueSeverity, _DiagnosticError
 from opendoc_model.document_model import (
     BlockGroup,
@@ -442,7 +442,8 @@ def set_integration(document: DocumentModel, model: IntegrationModel | None, *, 
     if model is not None and not isinstance(model, IntegrationModel):
         raise ValueError("expected IntegrationModel or None")
     previous = document.metadata
-    metadata = deepcopy(previous)
+    _json_tree(previous, "metadata", budget)
+    metadata = _copy_json(previous, "metadata")
     if model is None:
         metadata.pop(INTEGRATION_PROPERTY, None)
     else:

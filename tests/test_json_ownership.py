@@ -4,6 +4,7 @@ from copy import deepcopy
 
 import pytest
 
+import opendoc_model as od
 from opendoc_model import (
     Anchor,
     ArtifactLimitError,
@@ -33,6 +34,99 @@ from opendoc_model import (
     set_internal_link,
     set_list_item,
 )
+
+
+class _SelfCopy(dict):
+    def __deepcopy__(self, memo):
+        return self
+
+
+class _NoCopy(list):
+    def __deepcopy__(self, memo):
+        raise AssertionError("JSON containers must be copied by value")
+
+
+def test_dictionary_snapshots_detach_custom_containers_and_repeated_occurrences():
+    shared = _SelfCopy(items=_NoCopy([1]))
+    source = DocumentModel(metadata={"first": shared, "second": shared})
+    payload = document_to_dict(source)
+    metadata = payload["document"]["metadata"]
+    metadata["first"]["items"].append(2)
+    assert metadata["second"] == shared == {"items": [1]}
+    metadata["first"] = shared
+    decoded = document_from_dict(payload)
+    decoded.metadata["first"]["items"].append(3)
+    assert metadata["first"] == {"items": [1]}
+    assert document_from_json(document_to_json(decoded)) == decoded
+
+
+def test_rejected_integration_replacement_does_not_mutate_existing_envelope():
+    raw = _SelfCopy(od.integration_to_dict(od.IntegrationModel()))
+    owner = DocumentModel(metadata={od.INTEGRATION_PROPERTY: raw})
+    invalid = od.IntegrationModel(pages=(od.DocumentPage("p", -1, 20),))
+    with pytest.raises(ValueError):
+        od.set_integration(owner, invalid)
+    assert owner.metadata[od.INTEGRATION_PROPERTY] is raw
+    assert od.get_integration(owner) == od.IntegrationModel()
+
+
+def test_invalid_extension_edit_and_callback_cannot_modify_stored_data():
+    key = "org.example.data"
+    raw = _SelfCopy(format=key, version=1, data=_SelfCopy(values=[1]))
+    doc = DocumentModel(metadata={key: raw})
+    with pytest.raises(ValueError):
+        od.set_extension(doc.metadata, key, {}, version=0)
+
+    measurement = _SelfCopy(samples=_NoCopy([1]))
+
+    def mutate(context):
+        context.data["values"].append(2)
+        return [od.DiagnosticIssue("example", od.IssueSeverity.INFO, "sample", measurement=measurement)]
+
+    schema = od.ExtensionSchema(key, frozenset({1}), mutate)
+    result = od.check_extensions(doc, [schema])
+    assert result.success
+    measurement["samples"].append(2)
+    assert result.issues[0].measurement == {"samples": [1]}
+    assert raw == {"format": key, "version": 1, "data": {"values": [1]}}
+
+
+@pytest.mark.parametrize(
+    "owner,setter,initial,updated",
+    [
+        (Paragraph, set_anchor, Anchor("old"), Anchor("new")),
+        (lambda: TextRun(""), set_internal_link, InternalLink("old"), InternalLink("new")),
+        (lambda: TextRun(""), set_footnote_reference, FootnoteReference("old"), FootnoteReference("new")),
+        (Paragraph, set_list_item, ListItem("old"), ListItem("new")),
+        (Paragraph, od.set_heading, od.Heading(1), od.Heading(2)),
+    ],
+)
+def test_reference_edits_detach_unknown_values(owner, setter, initial, updated):
+    node = owner()
+    setter(node, initial)
+    (key,) = node.properties
+    raw = _SelfCopy(node.properties[key], unknown=_NoCopy([1]))
+    node.properties[key] = raw
+    before = dict(raw)
+    setter(node, updated)
+    node.properties[key]["unknown"].append(2)
+    assert raw == before and raw["unknown"] == [1]
+
+
+def test_page_and_width_preserve_independent_extensions():
+    unknown = _NoCopy([1])
+    page = od.DocumentPage("p", 100, 200, extra=_SelfCopy(future=unknown))
+    copy = od.with_page_geometry(page, None)
+    copy.extra["future"].append(2)
+    width = od.WidthMeasure("absolute", 10, "pt", extra={"future": unknown})
+    width.to_dict()["future"].append(3)
+    assert unknown == [1]
+    with pytest.raises(ValueError, match="shadow"):
+        od.with_page_geometry(od.DocumentPage("p", 100, 200, extra={"width": 3}), None)
+    with pytest.raises(ArtifactLimitError) as error:
+        od.with_page_geometry(page, None, limits=DocumentLimits(max_bytes=1))
+    assert error.value.quota == "bytes"
+    assert page.extra == {"future": [1]}
 
 
 def _document():

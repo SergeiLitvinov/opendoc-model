@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from collections.abc import Iterator, Mapping, MutableMapping
-from copy import deepcopy
 from dataclasses import dataclass
 from typing import Any
 
@@ -59,7 +58,7 @@ def set_heading(paragraph: Paragraph, heading: Heading | None, *, limits: Docume
     Failure leaves properties intact; an opaque value occupying the key is
     never overwritten. Removal drops only the explicitly tagged heading bag.
     """
-    from opendoc_model._json_validation import _json_tree
+    from opendoc_model._json_validation import _copy_json, _json_tree
 
     if not isinstance(paragraph, Paragraph) or not isinstance(paragraph.properties, MutableMapping):
         raise ValueError("paragraph must be Paragraph with property mapping")
@@ -73,7 +72,9 @@ def set_heading(paragraph: Paragraph, heading: Heading | None, *, limits: Docume
         if existing is not None:
             del paragraph.properties[HEADING_PROPERTY]
         return
-    value = deepcopy(paragraph.properties[HEADING_PROPERTY]) if existing is not None else {}
+    value = (
+        _copy_json(paragraph.properties[HEADING_PROPERTY], f"properties[{HEADING_PROPERTY!r}]") if existing is not None else {}
+    )
     value.update(format="opendoc.heading", version=1, level=heading.level)
     _json_tree(value, f"properties[{HEADING_PROPERTY!r}]", resolved)
     _heading_payload(value, f"properties[{HEADING_PROPERTY!r}]")

@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import math
 from collections.abc import Mapping
-from copy import deepcopy
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, Literal
 
@@ -54,7 +53,7 @@ class WidthMeasure:
 
     def to_dict(self, *, limits: DocumentLimits | None = None) -> dict[str, Any]:
         """Return a bounded independent JSON value, retaining unknown fields."""
-        from opendoc_model._json_validation import _json_tree
+        from opendoc_model._json_validation import _copy_json, _json_tree
         from opendoc_model.limits import _resolve_limits
 
         if not isinstance(self.extra, dict) or {"kind", "value", "unit", "reference"}.intersection(self.extra):
@@ -67,11 +66,12 @@ class WidthMeasure:
         if self.reference is not None:
             result["reference"] = self.reference
         _json_tree(result, "width", _resolve_limits(limits))
-        return deepcopy(result)
+        snapshot: dict[str, Any] = _copy_json(result, "width")
+        return snapshot
 
 
 def _read_width(value: Any, reference: str, limits: DocumentLimits | None = None) -> WidthMeasure | None:
-    from opendoc_model._json_validation import _json_tree
+    from opendoc_model._json_validation import _copy_json, _json_tree
     from opendoc_model.limits import _resolve_limits
 
     resolved = _resolve_limits(limits)
@@ -94,7 +94,7 @@ def _read_width(value: Any, reference: str, limits: DocumentLimits | None = None
     # The complete JSON was checked against the caller's budget above. Populate
     # its independent unknown fields after primitive constructor validation so
     # the constructor's default budget does not override explicit limits.
-    measure.extra.update({key: deepcopy(item) for key, item in value.items() if key not in known})
+    measure.extra.update({key: _copy_json(item, "preferred_width") for key, item in value.items() if key not in known})
     if measure.kind == "relative" and measure.reference != reference:
         raise ValueError(f"preferred_width.reference: expected {reference}")
     return measure

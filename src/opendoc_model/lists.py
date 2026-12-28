@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from collections.abc import Iterator, Mapping, MutableMapping
-from copy import deepcopy
 from dataclasses import asdict, dataclass, field
 from typing import Any, Literal, TypeAlias
 
@@ -128,7 +127,7 @@ def get_list_item(paragraph: Paragraph, *, limits: DocumentLimits | None = None)
 
 def set_list_item(paragraph: Paragraph, item: ListItem | None, *, limits: DocumentLimits | None = None) -> None:
     """Set/remove membership in place after checking; do not overwrite opaque data."""
-    from opendoc_model._json_validation import _json_tree
+    from opendoc_model._json_validation import _copy_json, _json_tree
 
     if not isinstance(paragraph, Paragraph) or not isinstance(paragraph.properties, MutableMapping):
         raise ValueError("paragraph must be Paragraph with property mapping")
@@ -142,7 +141,7 @@ def set_list_item(paragraph: Paragraph, item: ListItem | None, *, limits: Docume
         if existing is not None:
             del paragraph.properties[LIST_PROPERTY]
         return
-    value = deepcopy(paragraph.properties[LIST_PROPERTY]) if existing is not None else {}
+    value = _copy_json(paragraph.properties[LIST_PROPERTY], f"properties[{LIST_PROPERTY!r}]") if existing is not None else {}
     if value.get("version") == 2 or item.continuation_of is not None or item.parent_id is not None:
         for name in ("continuation_of", "parent_id"):
             value.pop(name, None)

@@ -168,7 +168,7 @@ Dependency-complete extraction and explicit, independent document merging.
 
 Версионированная JSON-сериализация :class:`DocumentModel`.
 
-- `document_to_dict` — [src/opendoc_model/document_codec.py](../../src/opendoc_model/document_codec.py#L65)
+- `document_to_dict` — [src/opendoc_model/document_codec.py](../../src/opendoc_model/document_codec.py#L64)
 - `document_from_dict` — [src/opendoc_model/document_codec.py](../../src/opendoc_model/document_codec.py#L93)
 - `document_to_json` — [src/opendoc_model/document_codec.py](../../src/opendoc_model/document_codec.py#L125)
 - `document_from_json` — [src/opendoc_model/document_codec.py](../../src/opendoc_model/document_codec.py#L138)
@@ -240,15 +240,15 @@ Bounded evidence for bold/italic changes in the inspected text flow.
 
 Explicit consumer namespaces and per-call validation of preserved JSON extensions.
 
-- `ExtensionValue` — [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L58)
-- `ExtensionContext` — [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L68)
-- `ExtensionMigration` — [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L84)
-- `ExtensionSchema` — [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L103)
-- `get_extension` — [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L138)
-- `set_extension` — [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L149)
-- `remove_extension` — [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L165)
-- `migrate_extension` — [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L176)
-- `check_extensions` — [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L379)
+- `ExtensionValue` — [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L51)
+- `ExtensionContext` — [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L61)
+- `ExtensionMigration` — [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L77)
+- `ExtensionSchema` — [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L96)
+- `get_extension` — [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L131)
+- `set_extension` — [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L142)
+- `remove_extension` — [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L158)
+- `migrate_extension` — [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L169)
+- `check_extensions` — [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L371)
 
 Импорты: [opendoc_model._json_validation](#opendoc_model-_json_validation), [opendoc_model._validation](#opendoc_model-_validation), [opendoc_model.diagnostics](#opendoc_model-diagnostics), [opendoc_model.document_model](#opendoc_model-document_model), [opendoc_model.limits](#opendoc_model-limits), [opendoc_model.properties](#opendoc_model-properties), [opendoc_model.traversal](#opendoc_model-traversal).
 
@@ -282,12 +282,12 @@ Rich document-local notes, explicit references and derived numbering.
 - `FootnoteNumber` — [src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L34)
 - `get_footnote_reference` — [src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L50)
 - `set_footnote_reference` — [src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L62)
-- `iter_footnotes` — [src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L87)
-- `iter_footnote_references` — [src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L94)
-- `iter_footnote_numbers` — [src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L101)
-- `get_footnote` — [src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L117)
-- `set_footnote` — [src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L131)
-- `remove_footnote` — [src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L159)
+- `iter_footnotes` — [src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L91)
+- `iter_footnote_references` — [src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L98)
+- `iter_footnote_numbers` — [src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L105)
+- `get_footnote` — [src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L121)
+- `set_footnote` — [src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L135)
+- `remove_footnote` — [src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L163)
 
 Импорты: [opendoc_model._json_validation](#opendoc_model-_json_validation), [opendoc_model._validation](#opendoc_model-_validation), [opendoc_model.diagnostics](#opendoc_model-diagnostics), [opendoc_model.document_codec](#opendoc_model-document_codec), [opendoc_model.document_model](#opendoc_model-document_model), [opendoc_model.limits](#opendoc_model-limits), [opendoc_model.object_matching](#opendoc_model-object_matching), [opendoc_model.references](#opendoc_model-references), [opendoc_model.traversal](#opendoc_model-traversal).
 
@@ -368,11 +368,11 @@ Bounded adapter contracts, semantic references and transactional range-aware edi
 - `integration_from_dict` — [src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L415)
 - `get_integration` — [src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L427)
 - `set_integration` — [src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L434)
-- `preservation_result` — [src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L474)
-- `negotiate_capabilities` — [src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L501)
-- `resolve_scene_style` — [src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L528)
-- `edit_anchored_text` — [src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L554)
-- `integration_resource_uses` — [src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L681)
+- `preservation_result` — [src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L475)
+- `negotiate_capabilities` — [src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L502)
+- `resolve_scene_style` — [src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L529)
+- `edit_anchored_text` — [src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L555)
+- `integration_resource_uses` — [src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L682)
 
 Импорты: [opendoc_model._integration_codec](#opendoc_model-_integration_codec), [opendoc_model._json_validation](#opendoc_model-_json_validation), [opendoc_model._validation](#opendoc_model-_validation), [opendoc_model.backgrounds](#opendoc_model-backgrounds), [opendoc_model.diagnostics](#opendoc_model-diagnostics), [opendoc_model.document_model](#opendoc_model-document_model), [opendoc_model.graphics](#opendoc_model-graphics), [opendoc_model.integration_types](#opendoc_model-integration_types), [opendoc_model.limits](#opendoc_model-limits), [opendoc_model.operations](#opendoc_model-operations), [opendoc_model.outline](#opendoc_model-outline), [opendoc_model.page_geometry](#opendoc_model-page_geometry), [opendoc_model.references](#opendoc_model-references), [opendoc_model.text_layout](#opendoc_model-text_layout), [opendoc_model.traversal](#opendoc_model-traversal).
 
@@ -454,12 +454,12 @@ Per-operation document budgets, independent of application storage.
 
 Explicit list membership and deterministic per-level numbering.
 
-- `ListItem` — [src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L44)
-- `ListNumber` — [src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L76)
-- `get_list_item` — [src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L114)
-- `set_list_item` — [src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L129)
-- `iter_list_items` — [src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L160)
-- `iter_list_numbers` — [src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L252)
+- `ListItem` — [src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L43)
+- `ListNumber` — [src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L75)
+- `get_list_item` — [src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L113)
+- `set_list_item` — [src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L128)
+- `iter_list_items` — [src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L159)
+- `iter_list_numbers` — [src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L251)
 
 Импорты: [opendoc_model._json_validation](#opendoc_model-_json_validation), [opendoc_model.block_groups](#opendoc_model-block_groups), [opendoc_model.diagnostics](#opendoc_model-diagnostics), [opendoc_model.document_model](#opendoc_model-document_model), [opendoc_model.limits](#opendoc_model-limits), [opendoc_model.references](#opendoc_model-references), [opendoc_model.traversal](#opendoc_model-traversal).
 
@@ -605,14 +605,14 @@ Explicit source certainty for section page settings, without choosing defaults.
 
 Explicit page regions and quarter-turn transforms, without rendering or clipping.
 
-- `PageGeometry` — [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L47)
-- `page_display_size` — [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L81)
-- `page_point_to_display` — [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L94)
-- `page_point_from_display` — [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L110)
-- `page_rect_to_display` — [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L138)
-- `page_rect_from_display` — [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L143)
-- `get_page_geometry` — [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L148)
-- `with_page_geometry` — [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L175)
+- `PageGeometry` — [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L46)
+- `page_display_size` — [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L80)
+- `page_point_to_display` — [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L93)
+- `page_point_from_display` — [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L109)
+- `page_rect_to_display` — [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L137)
+- `page_rect_from_display` — [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L142)
+- `get_page_geometry` — [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L147)
+- `with_page_geometry` — [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L174)
 
 Импорты: [opendoc_model._integration_codec](#opendoc_model-_integration_codec), [opendoc_model._json_validation](#opendoc_model-_json_validation), [opendoc_model.diagnostics](#opendoc_model-diagnostics), [opendoc_model.integration_types](#opendoc_model-integration_types), [opendoc_model.limits](#opendoc_model-limits), [opendoc_model.units](#opendoc_model-units).
 
@@ -660,15 +660,15 @@ Versioned typed property bags for format-neutral document features.
 
 Explicit anchors and internal links, independent of URI interpretation.
 
-- `Anchor` — [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L29)
-- `InternalLink` — [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L39)
-- `get_anchor` — [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L102)
-- `set_anchor` — [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L107)
-- `get_internal_link` — [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L112)
-- `set_internal_link` — [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L117)
-- `iter_anchors` — [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L122)
-- `iter_internal_links` — [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L129)
-- `resolve_anchor` — [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L136)
+- `Anchor` — [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L28)
+- `InternalLink` — [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L38)
+- `get_anchor` — [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L101)
+- `set_anchor` — [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L106)
+- `get_internal_link` — [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L111)
+- `set_internal_link` — [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L116)
+- `iter_anchors` — [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L121)
+- `iter_internal_links` — [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L128)
+- `resolve_anchor` — [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L135)
 
 Импорты: [opendoc_model._json_validation](#opendoc_model-_json_validation), [opendoc_model._validation](#opendoc_model-_validation), [opendoc_model.diagnostics](#opendoc_model-diagnostics), [opendoc_model.document_model](#opendoc_model-document_model), [opendoc_model.footnotes](#opendoc_model-footnotes), [opendoc_model.limits](#opendoc_model-limits), [opendoc_model.object_matching](#opendoc_model-object_matching), [opendoc_model.traversal](#opendoc_model-traversal).
 
@@ -717,10 +717,10 @@ Fixed report envelopes with explicit open JSON records at extension boundaries.
 
 Explicit format-neutral paragraph semantics stored in preserved properties.
 
-- `Heading` — [src/opendoc_model/semantics.py](../../src/opendoc_model/semantics.py#L19)
-- `get_heading` — [src/opendoc_model/semantics.py](../../src/opendoc_model/semantics.py#L42)
-- `set_heading` — [src/opendoc_model/semantics.py](../../src/opendoc_model/semantics.py#L56)
-- `iter_headings` — [src/opendoc_model/semantics.py](../../src/opendoc_model/semantics.py#L83)
+- `Heading` — [src/opendoc_model/semantics.py](../../src/opendoc_model/semantics.py#L18)
+- `get_heading` — [src/opendoc_model/semantics.py](../../src/opendoc_model/semantics.py#L41)
+- `set_heading` — [src/opendoc_model/semantics.py](../../src/opendoc_model/semantics.py#L55)
+- `iter_headings` — [src/opendoc_model/semantics.py](../../src/opendoc_model/semantics.py#L84)
 
 Импорты: [opendoc_model._json_validation](#opendoc_model-_json_validation), [opendoc_model.diagnostics](#opendoc_model-diagnostics), [opendoc_model.document_model](#opendoc_model-document_model), [opendoc_model.limits](#opendoc_model-limits), [opendoc_model.traversal](#opendoc_model-traversal).
 
@@ -964,7 +964,7 @@ Canonical physical units, rounding, and page coordinate transforms.
 
 Inert, format-neutral preferred table widths; no layout is computed.
 
-- `WidthMeasure` — [src/opendoc_model/widths.py](../../src/opendoc_model/widths.py#L17)
+- `WidthMeasure` — [src/opendoc_model/widths.py](../../src/opendoc_model/widths.py#L16)
 - `get_preferred_width` — [src/opendoc_model/widths.py](../../src/opendoc_model/widths.py#L103)
 - `set_preferred_width` — [src/opendoc_model/widths.py](../../src/opendoc_model/widths.py#L131)
 

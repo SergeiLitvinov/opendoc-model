@@ -9,7 +9,7 @@ from enum import Enum
 from functools import lru_cache
 from typing import Any, Literal, Union, get_args, get_origin, get_type_hints
 
-from opendoc_model._json_validation import _json_tree
+from opendoc_model._json_validation import _copy_json, _json_tree
 from opendoc_model.diagnostics import _DiagnosticError
 from opendoc_model.integration_types import IntegrationModel, IntegrationRecord
 from opendoc_model.limits import DocumentLimits, _guard_model
@@ -27,21 +27,6 @@ def _hints(kind: type[Any]) -> dict[str, Any]:
 
         return get_type_hints(kind, localns={"TextLayout": TextLayout})
     return get_type_hints(kind)
-
-
-def _copy_json(value: Any, path: str) -> Any:
-    """Copy JSON containers as builtins, never invoking object deepcopy hooks."""
-    if value is None or type(value) in (str, int, bool):
-        return value
-    if type(value) is float:
-        return value if math.isfinite(value) else _fail(path, "expected a finite JSON number")
-    if isinstance(value, dict):
-        if any(not isinstance(key, str) for key in value):
-            return _fail(path, "JSON object keys must be strings")
-        return {key: _copy_json(item, f"{path}[{key!r}]") for key, item in value.items()}
-    if isinstance(value, list):
-        return [_copy_json(item, f"{path}[{index}]") for index, item in enumerate(value)]
-    return _fail(path, "expected a JSON value")
 
 
 def _convert(value: Any, annotation: Any, path: str, *, encode: bool) -> Any:

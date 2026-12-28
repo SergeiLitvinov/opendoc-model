@@ -3,12 +3,11 @@
 from __future__ import annotations
 
 import math
-from copy import deepcopy
 from dataclasses import dataclass, replace
 from typing import Any, Literal
 
 from opendoc_model._integration_codec import _convert
-from opendoc_model._json_validation import _json_tree
+from opendoc_model._json_validation import _copy_json, _json_tree
 from opendoc_model.diagnostics import _DiagnosticError
 from opendoc_model.integration_types import DocumentPage, IntegrationRecord
 from opendoc_model.limits import DocumentLimits, _guard_model, _resolve_limits
@@ -181,7 +180,8 @@ def with_page_geometry(
     previous = get_page_geometry(page, limits=budget)
     if PAGE_GEOMETRY_PROPERTY in page.extra and previous is None:
         _error("occupied geometry key contains opaque data")
-    extra = deepcopy(page.extra)
+    _json_tree(page.extra, "page.extra", budget)
+    extra = _copy_json(page.extra, "page.extra")
     if geometry is None:
         extra.pop(PAGE_GEOMETRY_PROPERTY, None)
     else:
@@ -195,6 +195,8 @@ def with_page_geometry(
         extra[PAGE_GEOMETRY_PROPERTY] = {**encoded, "format": PAGE_GEOMETRY_PROPERTY, "version": 1}
     result = replace(page, extra=extra)
     _guard_model(result, budget)
+    _convert(result, DocumentPage, "page", encode=True)
+    _json_tree(extra, "page.extra", budget)
     get_page_geometry(result, limits=budget)
     return result
 

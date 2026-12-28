@@ -28,6 +28,23 @@ def _fail(path: str, message: str) -> None:
     raise _DiagnosticError(path, message)
 
 
+def _copy_json(value: Any, path: str) -> Any:
+    """Copy JSON containers as builtins, never invoking object deepcopy hooks."""
+    if value is None or type(value) in (str, int, bool):
+        return value
+    if type(value) is float:
+        if not math.isfinite(value):
+            raise _DiagnosticError(path, "expected a finite JSON number")
+        return value
+    if isinstance(value, dict):
+        if any(not isinstance(key, str) for key in value):
+            raise _DiagnosticError(path, "JSON object keys must be strings")
+        return {key: _copy_json(item, f"{path}[{key!r}]") for key, item in value.items()}
+    if isinstance(value, list):
+        return [_copy_json(item, f"{path}[{index}]") for index, item in enumerate(value)]
+    raise _DiagnosticError(path, "expected a JSON value")
+
+
 def _json_tree(value: Any, path: str, limits: DocumentLimits) -> None:
     """Check extension values too, without coercing tuples, keys or objects."""
     pending = [(value, path, False)]

@@ -39,7 +39,7 @@
 | `FORMAT_VERSION` | `opendoc_model.document_codec` | [src/opendoc_model/document_codec.py](../../src/opendoc_model/document_codec.py) |
 | `document_from_dict` | `opendoc_model.document_codec` | [src/opendoc_model/document_codec.py](../../src/opendoc_model/document_codec.py#L93) |
 | `document_from_json` | `opendoc_model.document_codec` | [src/opendoc_model/document_codec.py](../../src/opendoc_model/document_codec.py#L138) |
-| `document_to_dict` | `opendoc_model.document_codec` | [src/opendoc_model/document_codec.py](../../src/opendoc_model/document_codec.py#L65) |
+| `document_to_dict` | `opendoc_model.document_codec` | [src/opendoc_model/document_codec.py](../../src/opendoc_model/document_codec.py#L64) |
 | `document_to_json` | `opendoc_model.document_codec` | [src/opendoc_model/document_codec.py](../../src/opendoc_model/document_codec.py#L125) |
 | `load_document` | `opendoc_model.document_codec` | [src/opendoc_model/document_codec.py](../../src/opendoc_model/document_codec.py#L178) |
 | `save_document` | `opendoc_model.document_codec` | [src/opendoc_model/document_codec.py](../../src/opendoc_model/document_codec.py#L167) |
@@ -83,18 +83,18 @@
 | `attach_visual_surrogate` | `opendoc_model.document_model` | [src/opendoc_model/document_model.py](../../src/opendoc_model/document_model.py#L437) |
 | `EmphasisLossPolicy` | `opendoc_model.emphasis_quality` | [src/opendoc_model/emphasis_quality.py](../../src/opendoc_model/emphasis_quality.py#L99) |
 | `ExtensionCallback` | `opendoc_model.extensions` | [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py) |
-| `ExtensionContext` | `opendoc_model.extensions` | [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L68) |
-| `ExtensionMigration` | `opendoc_model.extensions` | [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L84) |
+| `ExtensionContext` | `opendoc_model.extensions` | [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L61) |
+| `ExtensionMigration` | `opendoc_model.extensions` | [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L77) |
 | `ExtensionMigrationCallback` | `opendoc_model.extensions` | [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py) |
-| `ExtensionSchema` | `opendoc_model.extensions` | [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L103) |
+| `ExtensionSchema` | `opendoc_model.extensions` | [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L96) |
 | `ExtensionScope` | `opendoc_model.extensions` | [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py) |
-| `ExtensionValue` | `opendoc_model.extensions` | [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L58) |
+| `ExtensionValue` | `opendoc_model.extensions` | [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L51) |
 | `UnknownExtensionPolicy` | `opendoc_model.extensions` | [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py) |
-| `check_extensions` | `opendoc_model.extensions` | [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L379) |
-| `get_extension` | `opendoc_model.extensions` | [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L138) |
-| `migrate_extension` | `opendoc_model.extensions` | [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L176) |
-| `remove_extension` | `opendoc_model.extensions` | [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L165) |
-| `set_extension` | `opendoc_model.extensions` | [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L149) |
+| `check_extensions` | `opendoc_model.extensions` | [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L371) |
+| `get_extension` | `opendoc_model.extensions` | [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L131) |
+| `migrate_extension` | `opendoc_model.extensions` | [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L169) |
+| `remove_extension` | `opendoc_model.extensions` | [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L158) |
+| `set_extension` | `opendoc_model.extensions` | [src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L142) |
 | `FONT_REFERENCE_PROPERTY` | `opendoc_model.fonts` | [src/opendoc_model/fonts.py](../../src/opendoc_model/fonts.py) |
 | `FontReference` | `opendoc_model.fonts` | [src/opendoc_model/fonts.py](../../src/opendoc_model/fonts.py#L25) |
 | `FontReferenceLocation` | `opendoc_model.fonts` | [src/opendoc_model/fonts.py](../../src/opendoc_model/fonts.py#L99) |
@@ -105,13 +105,13 @@
 | `FOOTNOTES_PROPERTY` | `opendoc_model.footnotes` | [src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py) |
 | `FootnoteNumber` | `opendoc_model.footnotes` | [src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L34) |
 | `FootnoteReference` | `opendoc_model.footnotes` | [src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L24) |
-| `get_footnote` | `opendoc_model.footnotes` | [src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L117) |
+| `get_footnote` | `opendoc_model.footnotes` | [src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L121) |
 | `get_footnote_reference` | `opendoc_model.footnotes` | [src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L50) |
-| `iter_footnote_numbers` | `opendoc_model.footnotes` | [src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L101) |
-| `iter_footnote_references` | `opendoc_model.footnotes` | [src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L94) |
-| `iter_footnotes` | `opendoc_model.footnotes` | [src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L87) |
-| `remove_footnote` | `opendoc_model.footnotes` | [src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L159) |
-| `set_footnote` | `opendoc_model.footnotes` | [src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L131) |
+| `iter_footnote_numbers` | `opendoc_model.footnotes` | [src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L105) |
+| `iter_footnote_references` | `opendoc_model.footnotes` | [src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L98) |
+| `iter_footnotes` | `opendoc_model.footnotes` | [src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L91) |
+| `remove_footnote` | `opendoc_model.footnotes` | [src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L163) |
+| `set_footnote` | `opendoc_model.footnotes` | [src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L135) |
 | `set_footnote_reference` | `opendoc_model.footnotes` | [src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L62) |
 | `FormulaLossPolicy` | `opendoc_model.formula_quality_policy` | [src/opendoc_model/formula_quality_policy.py](../../src/opendoc_model/formula_quality_policy.py#L70) |
 | `get_scope_color_space` | `opendoc_model.graphics` | [src/opendoc_model/graphics.py](../../src/opendoc_model/graphics.py#L273) |
@@ -131,14 +131,14 @@
 | `inspect_document_model` | `opendoc_model.inspection` | [src/opendoc_model/inspection.py](../../src/opendoc_model/inspection.py#L909) |
 | `INTEGRATION_PROPERTY` | `opendoc_model.integration` | [src/opendoc_model/integration.py](../../src/opendoc_model/integration.py) |
 | `INTEGRATION_VERSION` | `opendoc_model.integration` | [src/opendoc_model/integration.py](../../src/opendoc_model/integration.py) |
-| `edit_anchored_text` | `opendoc_model.integration` | [src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L554) |
+| `edit_anchored_text` | `opendoc_model.integration` | [src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L555) |
 | `get_integration` | `opendoc_model.integration` | [src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L427) |
 | `integration_from_dict` | `opendoc_model.integration` | [src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L415) |
-| `integration_resource_uses` | `opendoc_model.integration` | [src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L681) |
+| `integration_resource_uses` | `opendoc_model.integration` | [src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L682) |
 | `integration_to_dict` | `opendoc_model.integration` | [src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L405) |
-| `negotiate_capabilities` | `opendoc_model.integration` | [src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L501) |
-| `preservation_result` | `opendoc_model.integration` | [src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L474) |
-| `resolve_scene_style` | `opendoc_model.integration` | [src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L528) |
+| `negotiate_capabilities` | `opendoc_model.integration` | [src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L502) |
+| `preservation_result` | `opendoc_model.integration` | [src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L475) |
+| `resolve_scene_style` | `opendoc_model.integration` | [src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L529) |
 | `set_integration` | `opendoc_model.integration` | [src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L434) |
 | `Accessibility` | `opendoc_model.integration_types` | [src/opendoc_model/integration_types.py](../../src/opendoc_model/integration_types.py#L352) |
 | `AffineTransform` | `opendoc_model.integration_types` | [src/opendoc_model/integration_types.py](../../src/opendoc_model/integration_types.py#L165) |
@@ -187,13 +187,13 @@
 | `Workbook` | `opendoc_model.integration_types` | [src/opendoc_model/integration_types.py](../../src/opendoc_model/integration_types.py#L428) |
 | `DocumentLimits` | `opendoc_model.limits` | [src/opendoc_model/limits.py](../../src/opendoc_model/limits.py#L14) |
 | `LIST_PROPERTY` | `opendoc_model.lists` | [src/opendoc_model/lists.py](../../src/opendoc_model/lists.py) |
-| `ListItem` | `opendoc_model.lists` | [src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L44) |
+| `ListItem` | `opendoc_model.lists` | [src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L43) |
 | `ListKind` | `opendoc_model.lists` | [src/opendoc_model/lists.py](../../src/opendoc_model/lists.py) |
-| `ListNumber` | `opendoc_model.lists` | [src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L76) |
-| `get_list_item` | `opendoc_model.lists` | [src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L114) |
-| `iter_list_items` | `opendoc_model.lists` | [src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L160) |
-| `iter_list_numbers` | `opendoc_model.lists` | [src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L252) |
-| `set_list_item` | `opendoc_model.lists` | [src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L129) |
+| `ListNumber` | `opendoc_model.lists` | [src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L75) |
+| `get_list_item` | `opendoc_model.lists` | [src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L113) |
+| `iter_list_items` | `opendoc_model.lists` | [src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L159) |
+| `iter_list_numbers` | `opendoc_model.lists` | [src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L251) |
+| `set_list_item` | `opendoc_model.lists` | [src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L128) |
 | `OBJECT_MAPPING_FORMAT` | `opendoc_model.object_mapping` | [src/opendoc_model/object_mapping.py](../../src/opendoc_model/object_mapping.py) |
 | `MappingPublication` | `opendoc_model.object_mapping` | [src/opendoc_model/object_mapping.py](../../src/opendoc_model/object_mapping.py) |
 | `MappingReplacement` | `opendoc_model.object_mapping` | [src/opendoc_model/object_mapping.py](../../src/opendoc_model/object_mapping.py#L40) |
@@ -233,27 +233,27 @@
 | `invalidate_page_settings` | `opendoc_model.page_defaults` | [src/opendoc_model/page_defaults.py](../../src/opendoc_model/page_defaults.py#L306) |
 | `set_page_settings_state` | `opendoc_model.page_defaults` | [src/opendoc_model/page_defaults.py](../../src/opendoc_model/page_defaults.py#L200) |
 | `PAGE_GEOMETRY_PROPERTY` | `opendoc_model.page_geometry` | [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py) |
-| `PageGeometry` | `opendoc_model.page_geometry` | [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L47) |
-| `get_page_geometry` | `opendoc_model.page_geometry` | [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L148) |
-| `page_display_size` | `opendoc_model.page_geometry` | [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L81) |
-| `page_point_from_display` | `opendoc_model.page_geometry` | [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L110) |
-| `page_point_to_display` | `opendoc_model.page_geometry` | [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L94) |
-| `page_rect_from_display` | `opendoc_model.page_geometry` | [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L143) |
-| `page_rect_to_display` | `opendoc_model.page_geometry` | [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L138) |
-| `with_page_geometry` | `opendoc_model.page_geometry` | [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L175) |
+| `PageGeometry` | `opendoc_model.page_geometry` | [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L46) |
+| `get_page_geometry` | `opendoc_model.page_geometry` | [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L147) |
+| `page_display_size` | `opendoc_model.page_geometry` | [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L80) |
+| `page_point_from_display` | `opendoc_model.page_geometry` | [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L109) |
+| `page_point_to_display` | `opendoc_model.page_geometry` | [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L93) |
+| `page_rect_from_display` | `opendoc_model.page_geometry` | [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L142) |
+| `page_rect_to_display` | `opendoc_model.page_geometry` | [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L137) |
+| `with_page_geometry` | `opendoc_model.page_geometry` | [src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L174) |
 | `PROPERTY_SCHEMA_VERSION` | `opendoc_model.properties` | [src/opendoc_model/properties.py](../../src/opendoc_model/properties.py) |
 | `QualityPolicy` | `opendoc_model.quality_policy` | [src/opendoc_model/quality_policy.py](../../src/opendoc_model/quality_policy.py#L11) |
 | `ANCHOR_PROPERTY` | `opendoc_model.references` | [src/opendoc_model/references.py](../../src/opendoc_model/references.py) |
 | `INTERNAL_LINK_PROPERTY` | `opendoc_model.references` | [src/opendoc_model/references.py](../../src/opendoc_model/references.py) |
-| `Anchor` | `opendoc_model.references` | [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L29) |
-| `InternalLink` | `opendoc_model.references` | [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L39) |
-| `get_anchor` | `opendoc_model.references` | [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L102) |
-| `get_internal_link` | `opendoc_model.references` | [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L112) |
-| `iter_anchors` | `opendoc_model.references` | [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L122) |
-| `iter_internal_links` | `opendoc_model.references` | [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L129) |
-| `resolve_anchor` | `opendoc_model.references` | [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L136) |
-| `set_anchor` | `opendoc_model.references` | [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L107) |
-| `set_internal_link` | `opendoc_model.references` | [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L117) |
+| `Anchor` | `opendoc_model.references` | [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L28) |
+| `InternalLink` | `opendoc_model.references` | [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L38) |
+| `get_anchor` | `opendoc_model.references` | [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L101) |
+| `get_internal_link` | `opendoc_model.references` | [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L111) |
+| `iter_anchors` | `opendoc_model.references` | [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L121) |
+| `iter_internal_links` | `opendoc_model.references` | [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L128) |
+| `resolve_anchor` | `opendoc_model.references` | [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L135) |
+| `set_anchor` | `opendoc_model.references` | [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L106) |
+| `set_internal_link` | `opendoc_model.references` | [src/opendoc_model/references.py](../../src/opendoc_model/references.py#L116) |
 | `ResourceConflictPolicy` | `opendoc_model.resources` | [src/opendoc_model/resources.py](../../src/opendoc_model/resources.py) |
 | `add_resource` | `opendoc_model.resources` | [src/opendoc_model/resources.py](../../src/opendoc_model/resources.py#L62) |
 | `embed_resources` | `opendoc_model.resources` | [src/opendoc_model/resources.py](../../src/opendoc_model/resources.py#L253) |
@@ -268,10 +268,10 @@
 | `DiagnosticData` | `opendoc_model.result_types` | [src/opendoc_model/result_types.py](../../src/opendoc_model/result_types.py#L18) |
 | `InspectionData` | `opendoc_model.result_types` | [src/opendoc_model/result_types.py](../../src/opendoc_model/result_types.py#L44) |
 | `HEADING_PROPERTY` | `opendoc_model.semantics` | [src/opendoc_model/semantics.py](../../src/opendoc_model/semantics.py) |
-| `Heading` | `opendoc_model.semantics` | [src/opendoc_model/semantics.py](../../src/opendoc_model/semantics.py#L19) |
-| `get_heading` | `opendoc_model.semantics` | [src/opendoc_model/semantics.py](../../src/opendoc_model/semantics.py#L42) |
-| `iter_headings` | `opendoc_model.semantics` | [src/opendoc_model/semantics.py](../../src/opendoc_model/semantics.py#L83) |
-| `set_heading` | `opendoc_model.semantics` | [src/opendoc_model/semantics.py](../../src/opendoc_model/semantics.py#L56) |
+| `Heading` | `opendoc_model.semantics` | [src/opendoc_model/semantics.py](../../src/opendoc_model/semantics.py#L18) |
+| `get_heading` | `opendoc_model.semantics` | [src/opendoc_model/semantics.py](../../src/opendoc_model/semantics.py#L41) |
+| `iter_headings` | `opendoc_model.semantics` | [src/opendoc_model/semantics.py](../../src/opendoc_model/semantics.py#L84) |
+| `set_heading` | `opendoc_model.semantics` | [src/opendoc_model/semantics.py](../../src/opendoc_model/semantics.py#L55) |
 | `LINE_SPACING_PROPERTY` | `opendoc_model.spacing` | [src/opendoc_model/spacing.py](../../src/opendoc_model/spacing.py) |
 | `TAB_STOPS_PROPERTY` | `opendoc_model.spacing` | [src/opendoc_model/spacing.py](../../src/opendoc_model/spacing.py) |
 | `TABLE_INDENT_PROPERTY` | `opendoc_model.spacing` | [src/opendoc_model/spacing.py](../../src/opendoc_model/spacing.py) |
@@ -349,7 +349,7 @@
 | `walk_model` | `opendoc_model.traversal` | [src/opendoc_model/traversal.py](../../src/opendoc_model/traversal.py#L181) |
 | `Point2D` | `opendoc_model.units` | [src/opendoc_model/units.py](../../src/opendoc_model/units.py#L22) |
 | `Rect2D` | `opendoc_model.units` | [src/opendoc_model/units.py](../../src/opendoc_model/units.py#L28) |
-| `WidthMeasure` | `opendoc_model.widths` | [src/opendoc_model/widths.py](../../src/opendoc_model/widths.py#L17) |
+| `WidthMeasure` | `opendoc_model.widths` | [src/opendoc_model/widths.py](../../src/opendoc_model/widths.py#L16) |
 | `get_preferred_width` | `opendoc_model.widths` | [src/opendoc_model/widths.py](../../src/opendoc_model/widths.py#L103) |
 | `set_preferred_width` | `opendoc_model.widths` | [src/opendoc_model/widths.py](../../src/opendoc_model/widths.py#L131) |
 
@@ -567,7 +567,7 @@ document_from_json(value: str | bytes, *, limits: DocumentLimits | None=None)
 
 ### document_to_dict
 
-[src/opendoc_model/document_codec.py](../../src/opendoc_model/document_codec.py#L65)
+[src/opendoc_model/document_codec.py](../../src/opendoc_model/document_codec.py#L64)
 
 ```python
 document_to_dict(document: DocumentModel, *, limits: DocumentLimits | None=None)
@@ -757,31 +757,31 @@ Attach a visual companion and record why the native representation is insufficie
 
 ### ExtensionContext
 
-[src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L68)
+[src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L61)
 
 A validator receives independent data and a location ending in .data.
 
 ### ExtensionMigration
 
-[src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L84)
+[src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L77)
 
 Explicit trusted migration, never loaded by a name in stored JSON.
 
 ### ExtensionSchema
 
-[src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L103)
+[src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L96)
 
 One consumer key, explicit supported versions and optional trusted validation code.
 
 ### ExtensionValue
 
-[src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L58)
+[src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L51)
 
 Independent JSON data and unknown envelope fields; reading is not semantic verification.
 
 ### check_extensions
 
-[src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L379)
+[src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L371)
 
 ```python
 check_extensions(document: DocumentModel, schemas: Iterable[ExtensionSchema], *, unknown: UnknownExtensionPolicy='error', limits: DocumentLimits | None=None)
@@ -794,7 +794,7 @@ propagate; no executable names are loaded from JSON. Opaque bytes remain opaque.
 
 ### get_extension
 
-[src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L138)
+[src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L131)
 
 ```python
 get_extension(bag: Mapping[str, Any], key: str, *, limits: DocumentLimits | None=None)
@@ -804,7 +804,7 @@ Read a consumer envelope without inferring semantics or executing validation cod
 
 ### migrate_extension
 
-[src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L176)
+[src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L169)
 
 ```python
 migrate_extension(bag: MutableMapping[str, Any], key: str, target_version: int, migrations: Iterable[ExtensionMigration], *, schema: ExtensionSchema | None=None, scope: ExtensionScope='metadata', limits: DocumentLimits | None=None)
@@ -818,7 +818,7 @@ Unknown extensions are never automatically declared understood or migrated.
 
 ### remove_extension
 
-[src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L165)
+[src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L158)
 
 ```python
 remove_extension(bag: MutableMapping[str, Any], key: str, *, limits: DocumentLimits | None=None)
@@ -828,7 +828,7 @@ Remove only a recognized envelope; opaque values are preserved by refusal.
 
 ### set_extension
 
-[src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L149)
+[src/opendoc_model/extensions.py](../../src/opendoc_model/extensions.py#L142)
 
 ```python
 set_extension(bag: MutableMapping[str, Any], key: str, data: Any, *, version: int=1, limits: DocumentLimits | None=None)
@@ -904,7 +904,7 @@ A reference to a definition ID; the run retains its own display text.
 
 ### get_footnote
 
-[src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L117)
+[src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L121)
 
 ```python
 get_footnote(document: DocumentModel, identifier: str, *, limits: DocumentLimits | None=None)
@@ -924,7 +924,7 @@ Read only explicitly tagged note references.
 
 ### iter_footnote_numbers
 
-[src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L101)
+[src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L105)
 
 ```python
 iter_footnote_numbers(document: DocumentModel, *, limits: DocumentLimits | None=None)
@@ -934,7 +934,7 @@ Validate before yielding; number distinct IDs by first reference, starting at on
 
 ### iter_footnote_references
 
-[src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L94)
+[src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L98)
 
 ```python
 iter_footnote_references(root: ModelNode, *, limits: DocumentLimits | None=None)
@@ -944,7 +944,7 @@ Yield every reference occurrence, including references in note bodies.
 
 ### iter_footnotes
 
-[src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L87)
+[src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L91)
 
 ```python
 iter_footnotes(root: ModelNode, *, limits: DocumentLimits | None=None)
@@ -954,7 +954,7 @@ Yield live definitions after ordinary sections, with normal rich-block descendan
 
 ### remove_footnote
 
-[src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L159)
+[src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L163)
 
 ```python
 remove_footnote(document: DocumentModel, identifier: str, *, limits: DocumentLimits | None=None)
@@ -964,7 +964,7 @@ Remove an unreferenced definition atomically, returning an independent snapshot.
 
 ### set_footnote
 
-[src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L131)
+[src/opendoc_model/footnotes.py](../../src/opendoc_model/footnotes.py#L135)
 
 ```python
 set_footnote(document: DocumentModel, note: Footnote, *, limits: DocumentLimits | None=None)
@@ -1126,7 +1126,7 @@ inspect_document_model(document: DocumentModel, *, source_path: str | Path | Non
 
 ### edit_anchored_text
 
-[src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L554)
+[src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L555)
 
 ```python
 edit_anchored_text(document: DocumentModel, node_id: str, start: int, end: int, text: str, *, limits: DocumentLimits | None=None)
@@ -1162,7 +1162,7 @@ format/version/data belong to the owner, as with get_integration.
 
 ### integration_resource_uses
 
-[src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L681)
+[src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L682)
 
 ```python
 integration_resource_uses(document: DocumentModel, resource_id: str, *, limits: DocumentLimits | None=None)
@@ -1182,7 +1182,7 @@ Encode an independent schema-v1 envelope, without resolving document references.
 
 ### negotiate_capabilities
 
-[src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L501)
+[src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L502)
 
 ```python
 negotiate_capabilities(source: CapabilityProfile, target: CapabilityProfile, *, limits: DocumentLimits | None=None)
@@ -1192,7 +1192,7 @@ Return an explicit intersection per source feature; absent/version-mismatched fe
 
 ### preservation_result
 
-[src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L474)
+[src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L475)
 
 ```python
 preservation_result(model: IntegrationModel, *, limits: DocumentLimits | None=None)
@@ -1202,7 +1202,7 @@ Reuse CheckResult; explicit incomplete/opaque/visual assessments cannot prove lo
 
 ### resolve_scene_style
 
-[src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L528)
+[src/opendoc_model/integration.py](../../src/opendoc_model/integration.py#L529)
 
 ```python
 resolve_scene_style(model: IntegrationModel, style_id: str, *, limits: DocumentLimits | None=None)
@@ -1434,7 +1434,7 @@ recursion limit. Budgets apply separately to input and output trees.
 
 ### ListItem
 
-[src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L44)
+[src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L43)
 
 Membership in an implicit list group; levels are 0–8.
 
@@ -1444,13 +1444,13 @@ shares its primary item&#x27;s configuration and parent, without a new number.
 
 ### ListNumber
 
-[src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L76)
+[src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L75)
 
 One paragraph and its number; unordered items/continuations have None.
 
 ### get_list_item
 
-[src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L114)
+[src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L113)
 
 ```python
 get_list_item(paragraph: Paragraph, *, limits: DocumentLimits | None=None)
@@ -1460,7 +1460,7 @@ Read only the explicitly tagged list-item bag, preserving opaque extensions.
 
 ### iter_list_items
 
-[src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L160)
+[src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L159)
 
 ```python
 iter_list_items(root: ModelNode, *, limits: DocumentLimits | None=None)
@@ -1470,7 +1470,7 @@ Find marked list paragraphs in the common traversal order.
 
 ### iter_list_numbers
 
-[src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L252)
+[src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L251)
 
 ```python
 iter_list_numbers(root: ModelNode, *, limits: DocumentLimits | None=None)
@@ -1486,7 +1486,7 @@ not infer levels, marker styles or counter resets for a different list ID.
 
 ### set_list_item
 
-[src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L129)
+[src/opendoc_model/lists.py](../../src/opendoc_model/lists.py#L128)
 
 ```python
 set_list_item(paragraph: Paragraph, item: ListItem | None, *, limits: DocumentLimits | None=None)
@@ -1803,7 +1803,7 @@ estimates. Old envelope/record unknown fields survive replacement.
 
 ### PageGeometry
 
-[src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L47)
+[src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L46)
 
 Unrotated source regions in points; clockwise rotation after crop translation.
 
@@ -1812,7 +1812,7 @@ Crop defaults to media; display coordinates start at the rotated crop&#x27;s top
 
 ### get_page_geometry
 
-[src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L148)
+[src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L147)
 
 ```python
 get_page_geometry(page: DocumentPage, *, limits: DocumentLimits | None=None)
@@ -1822,7 +1822,7 @@ Read independent tagged geometry; missing or unmarked data stays unknown.
 
 ### page_display_size
 
-[src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L81)
+[src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L80)
 
 ```python
 page_display_size(geometry: PageGeometry)
@@ -1832,7 +1832,7 @@ Return rotated crop width/height; no content measurement is performed.
 
 ### page_point_from_display
 
-[src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L110)
+[src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L109)
 
 ```python
 page_point_from_display(geometry: PageGeometry, point: Point2D)
@@ -1842,7 +1842,7 @@ Invert the crop translation and clockwise quarter-turn rotation.
 
 ### page_point_to_display
 
-[src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L94)
+[src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L93)
 
 ```python
 page_point_to_display(geometry: PageGeometry, point: Point2D)
@@ -1852,7 +1852,7 @@ Translate then rotate a source point; outside points are not clipped.
 
 ### page_rect_from_display
 
-[src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L143)
+[src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L142)
 
 ```python
 page_rect_from_display(geometry: PageGeometry, rect: Rect2D)
@@ -1862,7 +1862,7 @@ Invert an axis-aligned display rectangle; quarter turns preserve its shape.
 
 ### page_rect_to_display
 
-[src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L138)
+[src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L137)
 
 ```python
 page_rect_to_display(geometry: PageGeometry, rect: Rect2D)
@@ -1872,7 +1872,7 @@ Transform an axis-aligned source rectangle, without clipping or element rotation
 
 ### with_page_geometry
 
-[src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L175)
+[src/opendoc_model/page_geometry.py](../../src/opendoc_model/page_geometry.py#L174)
 
 ```python
 with_page_geometry(page: DocumentPage, geometry: PageGeometry | None, *, limits: DocumentLimits | None=None)
@@ -1888,19 +1888,19 @@ Return an independent page; refuse opaque collisions, keep unknown fields and di
 
 ### Anchor
 
-[src/opendoc_model/references.py](../../src/opendoc_model/references.py#L29)
+[src/opendoc_model/references.py](../../src/opendoc_model/references.py#L28)
 
 A document-local identity at the beginning of an element occurrence.
 
 ### InternalLink
 
-[src/opendoc_model/references.py](../../src/opendoc_model/references.py#L39)
+[src/opendoc_model/references.py](../../src/opendoc_model/references.py#L38)
 
 A link to an anchor ID; no URI parsing or external lookup is involved.
 
 ### get_anchor
 
-[src/opendoc_model/references.py](../../src/opendoc_model/references.py#L102)
+[src/opendoc_model/references.py](../../src/opendoc_model/references.py#L101)
 
 ```python
 get_anchor(node: Element, *, limits: DocumentLimits | None=None)
@@ -1910,7 +1910,7 @@ Read a tagged anchor on a paragraph, table, run, formula or image.
 
 ### get_internal_link
 
-[src/opendoc_model/references.py](../../src/opendoc_model/references.py#L112)
+[src/opendoc_model/references.py](../../src/opendoc_model/references.py#L111)
 
 ```python
 get_internal_link(run: TextRun, *, limits: DocumentLimits | None=None)
@@ -1920,7 +1920,7 @@ Read explicit internal link data without interpreting TextRun.link.
 
 ### iter_anchors
 
-[src/opendoc_model/references.py](../../src/opendoc_model/references.py#L122)
+[src/opendoc_model/references.py](../../src/opendoc_model/references.py#L121)
 
 ```python
 iter_anchors(root: ModelNode, *, limits: DocumentLimits | None=None)
@@ -1930,7 +1930,7 @@ Yield anchor-bearing occurrences in common order, including tables and all heade
 
 ### iter_internal_links
 
-[src/opendoc_model/references.py](../../src/opendoc_model/references.py#L129)
+[src/opendoc_model/references.py](../../src/opendoc_model/references.py#L128)
 
 ```python
 iter_internal_links(root: ModelNode, *, limits: DocumentLimits | None=None)
@@ -1940,7 +1940,7 @@ Yield tagged run links, leaving external and legacy fragment strings untouched.
 
 ### resolve_anchor
 
-[src/opendoc_model/references.py](../../src/opendoc_model/references.py#L136)
+[src/opendoc_model/references.py](../../src/opendoc_model/references.py#L135)
 
 ```python
 resolve_anchor(document: DocumentModel, identifier: str, *, limits: DocumentLimits | None=None)
@@ -1950,7 +1950,7 @@ Resolve a unique ID in a valid document; return None when no anchor has that ID.
 
 ### set_anchor
 
-[src/opendoc_model/references.py](../../src/opendoc_model/references.py#L107)
+[src/opendoc_model/references.py](../../src/opendoc_model/references.py#L106)
 
 ```python
 set_anchor(node: Element, anchor: Anchor | None, *, limits: DocumentLimits | None=None)
@@ -1960,7 +1960,7 @@ Set/remove one anchor atomically; document-wide uniqueness is validated separate
 
 ### set_internal_link
 
-[src/opendoc_model/references.py](../../src/opendoc_model/references.py#L117)
+[src/opendoc_model/references.py](../../src/opendoc_model/references.py#L116)
 
 ```python
 set_internal_link(run: TextRun, link: InternalLink | None, *, limits: DocumentLimits | None=None)
@@ -2075,13 +2075,13 @@ replacement and existing structural nodes remain unchanged.
 
 ### Heading
 
-[src/opendoc_model/semantics.py](../../src/opendoc_model/semantics.py#L19)
+[src/opendoc_model/semantics.py](../../src/opendoc_model/semantics.py#L18)
 
 A semantic heading level (1–9), independent of visual text styling.
 
 ### get_heading
 
-[src/opendoc_model/semantics.py](../../src/opendoc_model/semantics.py#L42)
+[src/opendoc_model/semantics.py](../../src/opendoc_model/semantics.py#L41)
 
 ```python
 get_heading(paragraph: Paragraph, *, limits: DocumentLimits | None=None)
@@ -2091,7 +2091,7 @@ Read only explicitly tagged heading data; never infer from styles/text.
 
 ### iter_headings
 
-[src/opendoc_model/semantics.py](../../src/opendoc_model/semantics.py#L83)
+[src/opendoc_model/semantics.py](../../src/opendoc_model/semantics.py#L84)
 
 ```python
 iter_headings(root: ModelNode, *, limits: DocumentLimits | None=None)
@@ -2101,7 +2101,7 @@ Yield explicitly marked headings in common traversal order, including tables/hea
 
 ### set_heading
 
-[src/opendoc_model/semantics.py](../../src/opendoc_model/semantics.py#L56)
+[src/opendoc_model/semantics.py](../../src/opendoc_model/semantics.py#L55)
 
 ```python
 set_heading(paragraph: Paragraph, heading: Heading | None, *, limits: DocumentLimits | None=None)
@@ -2639,7 +2639,7 @@ This is a structural walk, not semantic validation of fields or references.
 
 ### WidthMeasure
 
-[src/opendoc_model/widths.py](../../src/opendoc_model/widths.py#L17)
+[src/opendoc_model/widths.py](../../src/opendoc_model/widths.py#L16)
 
 Preferred width in points or a ratio of an explicitly named containing area.
 

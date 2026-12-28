@@ -11,7 +11,7 @@
 [Документация](https://SergeiLitvinov.github.io/opendoc-model/) · [Руководство](docs/guide/index.md) · [API](docs/reference/api.md) · [Выпуски](https://github.com/SergeiLitvinov/opendoc-model/releases)
 
 Независимая Python-библиотека модели документов и операций в памяти.
-Версия: **0.1.1**. Пакет: `opendoc-model`; импорт: `opendoc_model`; Python 3.11+. Обязательных внешних зависимостей нет.
+Версия: **0.1.2**. Пакет: `opendoc-model`; импорт: `opendoc_model`; Python 3.11+. Обязательных внешних зависимостей нет.
 
 [Размещённые глифы](docs/guide/text-layout.md) связаны с редактируемым
 текстом через точные many-to-many диапазоны. Есть атомарная пакетная запись,

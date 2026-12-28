@@ -5,11 +5,10 @@ from __future__ import annotations
 import base64
 import json
 from collections.abc import Iterator
-from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
-from opendoc_model._json_validation import _validate_document_payload
+from opendoc_model._json_validation import _copy_json, _validate_document_payload
 from opendoc_model._validation import _validate_model
 from opendoc_model.color import ColorLike, ColorValue
 from opendoc_model.document_model import (
@@ -87,7 +86,8 @@ def document_to_dict(document: DocumentModel, *, limits: DocumentLimits | None =
         },
     }
     _validate_payload(payload, budget)
-    return deepcopy(payload)
+    snapshot: dict[str, Any] = _copy_json(payload, "$")
+    return snapshot
 
 
 def document_from_dict(payload: dict[str, Any], *, limits: DocumentLimits | None = None) -> DocumentModel:
@@ -95,7 +95,7 @@ def document_from_dict(payload: dict[str, Any], *, limits: DocumentLimits | None
 
     budget = _resolve_limits(limits)
     _validate_payload(payload, budget)
-    raw = deepcopy(payload["document"])
+    raw = _copy_json(payload["document"], "$.document")
     metadata = dict(raw.get("metadata", {}))
     notes = _decode_notes(metadata.get(FOOTNOTES_PROPERTY), f"$.document.metadata[{FOOTNOTES_PROPERTY!r}]")
     if notes is not None:

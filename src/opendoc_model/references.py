@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import hashlib
 from collections.abc import Iterator, Mapping, MutableMapping
-from copy import deepcopy
 from dataclasses import dataclass
 from typing import Any, cast
 
@@ -70,7 +69,7 @@ def _get(node: Element, key: str, limits: DocumentLimits | None) -> Anchor | Int
 
 
 def _set(node: Element, key: str, item: Anchor | InternalLink | None, limits: DocumentLimits | None) -> None:
-    from opendoc_model._json_validation import _json_tree
+    from opendoc_model._json_validation import _copy_json, _json_tree
 
     existing = _get(node, key, limits)
     if not isinstance(node.properties, MutableMapping):
@@ -91,7 +90,7 @@ def _set(node: Element, key: str, item: Anchor | InternalLink | None, limits: Do
 
         if get_footnote_reference(node, limits=limits) is not None:
             raise ValueError("an internal link cannot coexist with a footnote reference")
-    value = deepcopy(node.properties[key]) if existing is not None else {}
+    value = _copy_json(node.properties[key], f"properties[{key!r}]") if existing is not None else {}
     field = "id" if isinstance(item, Anchor) else "target_id"
     value.update(format=key, version=1, **{field: getattr(item, field)})
     _json_tree(value, f"properties[{key!r}]", _resolve_limits(limits))

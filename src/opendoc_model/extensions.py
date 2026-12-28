@@ -5,10 +5,10 @@ from __future__ import annotations
 import re
 from collections.abc import Callable, Iterable, Iterator, Mapping, MutableMapping
 from copy import deepcopy
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, Literal, TypeAlias
 
-from opendoc_model._json_validation import _json_tree
+from opendoc_model._json_validation import _copy_json, _json_tree
 from opendoc_model.diagnostics import CheckResult, DiagnosticIssue, IssueSeverity, _DiagnosticError
 from opendoc_model.document_model import DocumentModel, Footnote, Paragraph, Section, TextRun
 from opendoc_model.limits import DocumentLimits, _quota, _resolve_limits
@@ -18,21 +18,14 @@ from opendoc_model.traversal import _walk_locations
 ExtensionScope: TypeAlias = Literal["metadata", "properties"]
 UnknownExtensionPolicy: TypeAlias = Literal["error", "preserve"]
 _KEY = re.compile(r"[a-z][a-z0-9_-]*(?:\.[a-z][a-z0-9_-]*)+")
-_BUILTINS = {
-    "opendoc.table-borders",
-    "opendoc.cell-borders",
-    "opendoc.table-semantics",
-    "opendoc.table-row-semantics",
-    "opendoc.table-cell-semantics",
-    "opendoc.integration",
-    "opendoc.heading",
-    "opendoc.list-item",
-    "opendoc.anchor",
-    "opendoc.internal-link",
-    "opendoc.footnotes",
-    "opendoc.footnote-reference",
-}
 _BUILTIN_OWNERS = {
+    "opendoc.background": {"Section"},
+    "opendoc.page-settings-state": {"Section"},
+    "opendoc.image-source-rect": {"Image"},
+    "opendoc.font-reference": {"TextStyle"},
+    "opendoc.line-spacing": {"Paragraph", "TextStyle"},
+    "opendoc.tab-stops": {"Paragraph"},
+    "opendoc.table-indent": {"Table"},
     "opendoc.table-borders": {"Table"},
     "opendoc.cell-borders": {"TableCell"},
     "opendoc.table-semantics": {"Table"},
@@ -41,7 +34,7 @@ _BUILTIN_OWNERS = {
     "opendoc.integration": {"DocumentModel"},
     "opendoc.heading": {"Paragraph"},
     "opendoc.list-item": {"Paragraph"},
-    "opendoc.anchor": {"Paragraph", "Table", "TextRun", "Formula", "Image"},
+    "opendoc.anchor": {"Paragraph", "Table", "TextRun", "Formula", "Image", "BlockGroup"},
     "opendoc.internal-link": {"TextRun"},
     "opendoc.footnote-reference": {"TextRun"},
     "opendoc.footnotes": {"DocumentModel"},
@@ -50,7 +43,7 @@ _BUILTIN_OWNERS = {
 
 def _key(value: Any) -> str:
     if not isinstance(value, str) or _KEY.fullmatch(value) is None or value.startswith("opendoc."):
-        raise ValueError("extension key must be a dotted consumer namespace outside opendoc_model.*")
+        raise ValueError("extension key must be a dotted consumer namespace outside opendoc.*")
     return value
 
 
@@ -130,8 +123,8 @@ def _value(raw: Any, key: str, path: str) -> ExtensionValue | None:
     return ExtensionValue(
         key,
         raw["version"],
-        deepcopy(raw["data"]),
-        deepcopy({name: item for name, item in raw.items() if name not in {"format", "version", "data"}}),
+        _copy_json(raw["data"], path + ".data"),
+        _copy_json({name: item for name, item in raw.items() if name not in {"format", "version", "data"}}, path),
     )
 
 
@@ -155,11 +148,11 @@ def set_extension(
         raise ValueError("bag must be mutable")
     if key in bag and existing is None:
         raise ValueError("extension key is occupied by an opaque value")
-    raw = deepcopy(bag[key]) if existing is not None else {}
+    raw = existing.extensions if existing is not None else {}
     raw.update(format=key, version=version, data=data)
     _json_tree(raw, f"[{key!r}]", _resolve_limits(limits))
     _value(raw, key, f"[{key!r}]")
-    bag[key] = deepcopy(raw)
+    bag[key] = _copy_json(raw, f"[{key!r}]")
 
 
 def remove_extension(bag: MutableMapping[str, Any], key: str, *, limits: DocumentLimits | None = None) -> None:
@@ -206,7 +199,7 @@ def migrate_extension(
         if migration.source_version in selected:
             raise ValueError("ambiguous migration chain")
         selected[migration.source_version] = migration
-    working = {key: deepcopy(bag[key])}
+    working = {key: _copy_json(bag[key], f"[{key!r}]")}
     while value.version != target_version:
         step = selected.get(value.version)
         if step is None or step.target_version > target_version:
@@ -289,15 +282,14 @@ def _check_extensions(
             "extension issue",
             limits,
         )
-        issues.append(deepcopy(issue))
+        issues.append(replace(issue, measurement=_copy_json(issue.measurement, "extension issue.measurement")))
 
     for bag, path, scope, owner in _bags(document, limits):
         for key, raw in bag.items():
             schema = schemas.get(key)
             location = f"{path}[{key!r}]"
-            builtin = key in _BUILTINS
             tagged = isinstance(raw, dict) and raw.get("format") == key
-            if builtin:
+            if key in _BUILTIN_OWNERS:
                 if tagged and (
                     owner not in _BUILTIN_OWNERS[key]
                     or key in {"opendoc.footnotes", "opendoc.integration"}

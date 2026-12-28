@@ -1,10 +1,10 @@
 # Исполняемые сценарии
 
 `examples/backgrounds.py` — явный фон и градиент, два JSON-цикла и удаление
-([руководство](backgrounds.md), API 0.1.1).
+([руководство](backgrounds.md), API 0.1.2).
 
 `examples/block_groups.py` — вложенный flow scope с таблицей и одним ListItem owner
-([контракт](block-groups.md), API 0.1.1).
+([контракт](block-groups.md), API 0.1.2).
 
 Каждый файл в `examples/` — самостоятельный сценарий публичного API с
 проверкой результата и ожидаемого отказа, когда он относится к сценарию.
@@ -45,8 +45,8 @@
 | Передать данные из адаптера форматов | [integration_model.py](../../examples/integration_model.py) | Версионированную модель, явную полноту отчёта, JSON и диапазоны Unicode |
 | Сохранить IntegrationModel без документа | [integration_codec.py](../../examples/integration_codec.py) | Прежний конверт, независимые значения и два JSON-цикла |
 | Связать размещённые глифы с текстом | [text_layout.py](../../examples/text_layout.py) | Many-to-many, FONT/face, два JSON-цикла и stale после правки; |
-| Описать source viewport изображения | [image_geometry.py](../../examples/image_geometry.py) | Signed/outside coordinates, явная миграция crop, два JSON-цикла; API 0.1.1 |
-| Отделить source geometry от placeholders | [page_defaults.py](../../examples/page_defaults.py) | Unknown/source/computed/explicit, принятие того же числа, stale и JSON; API 0.1.1 |
+| Описать source viewport изображения | [image_geometry.py](../../examples/image_geometry.py) | Signed/outside coordinates, явная миграция crop, два JSON-цикла; API 0.1.2 |
+| Отделить source geometry от placeholders | [page_defaults.py](../../examples/page_defaults.py) | Unknown/source/computed/explicit, принятие того же числа, stale и JSON; API 0.1.2 |
 
 Один сценарий можно запустить отдельно: `uv run python examples/section_content.py`.
 
@@ -85,4 +85,4 @@ Paragraph)` даёт семь точных путей в документиро�
 импорта в тесте не является утверждением о покрытии поведения.
 
 `examples/outline_labels.py` — отдельная rich подпись и явная plain правка
-([Outline](outline.md), API 0.1.1).
+([Outline](outline.md), API 0.1.2).

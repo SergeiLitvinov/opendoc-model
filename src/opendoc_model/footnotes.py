@@ -61,7 +61,7 @@ def get_footnote_reference(run: TextRun, *, limits: DocumentLimits | None = None
 
 def set_footnote_reference(run: TextRun, reference: FootnoteReference | None, *, limits: DocumentLimits | None = None) -> None:
     """Assign/remove a role atomically, preserving unknown tagged fields."""
-    from opendoc_model._json_validation import _json_tree
+    from opendoc_model._json_validation import _copy_json, _json_tree
     from opendoc_model.references import get_internal_link
 
     existing = get_footnote_reference(run, limits=limits)
@@ -77,7 +77,11 @@ def set_footnote_reference(run: TextRun, reference: FootnoteReference | None, *,
         return
     if run.link is not None or get_internal_link(run, limits=limits) is not None:
         raise ValueError("a footnote reference cannot coexist with another link role")
-    value = deepcopy(run.properties[FOOTNOTE_REFERENCE_PROPERTY]) if existing is not None else {}
+    value = (
+        _copy_json(run.properties[FOOTNOTE_REFERENCE_PROPERTY], f"properties[{FOOTNOTE_REFERENCE_PROPERTY!r}]")
+        if existing is not None
+        else {}
+    )
     value.update(format=FOOTNOTE_REFERENCE_PROPERTY, version=1, note_id=reference.note_id)
     _json_tree(value, f"properties[{FOOTNOTE_REFERENCE_PROPERTY!r}]", _resolve_limits(limits))
     _reference_payload(value, f"properties[{FOOTNOTE_REFERENCE_PROPERTY!r}]")

@@ -7,8 +7,8 @@ from collections.abc import Iterator, Mapping
 from dataclasses import dataclass, replace
 from typing import Any, Literal, NoReturn, Self
 
-from opendoc_model._integration_codec import _convert, _copy_json
-from opendoc_model._json_validation import _json_tree
+from opendoc_model._integration_codec import _convert
+from opendoc_model._json_validation import _copy_json, _json_tree
 from opendoc_model.color import ColorValue
 from opendoc_model.diagnostics import _DiagnosticError
 from opendoc_model.document_model import DocumentModel, Section
